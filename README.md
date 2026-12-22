@@ -10,7 +10,7 @@ The application uses server-side routing in `flask_app.py` and Jinja2 templates 
 - **Projects (`/projects`)**: Project list driven by `PROJECTS` in `flask_app.py`.
 - **Certifications (`/certifications`)**: Courses, hackathons, workshops, and earlier certificates.
 - **Journal & Books (`/blog` and `/blog/<int:post_id>`)**: Book reviews and journal entries with detail views.
-- **Site Assistant (`POST /api/chat`)**: A floating EN/TR chat widget (`templates/cat_widget.html`) with quick-action buttons (*Projects*, *Latest Book*, *Contact*), backed by an intent-based helper (`chat_assistant/chat_helper.py`) and custom rules (`chat_assistant/faq.json`). No external paid API key is required.
+- **Site Assistant (`POST /api/chat`)**: A floating EN/TR chat widget (`templates/cat_widget.html`) with quick-action buttons (*Projects*, *Latest Book*, *Contact*), backed by an intent-based helper (`chat_helper.py`) and custom rules (`chat_assistant/faq.json`). No external paid API key is required.
 
 ## Updating Content
 
@@ -24,8 +24,8 @@ The application uses server-side routing in `flask_app.py` and Jinja2 templates 
 ```text
 /
 ├── flask_app.py
+├── chat_helper.py
 ├── chat_assistant/
-│   ├── chat_helper.py
 │   └── faq.json
 ├── static/
 └── templates/
