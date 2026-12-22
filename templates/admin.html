@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Yönetimi</title>
+  <style>
+    :root { --bg:#121316; --card:#1a1c22; --ink:#f3efe8; --muted:#a7a29a; --line:#2c303a; --accent:#e0a96d; --ok:#69c99b; --danger:#e06c75; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; padding:32px 18px 64px; }
+    .wrap { max-width:960px; margin:0 auto; display:grid; gap:18px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .top h1 { margin:0; font-size:1.35rem; font-weight:600; }
+    .actions { display:flex; gap:8px; align-items:center; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .card h2 { margin:0 0 14px; font-size:1rem; font-weight:600; color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+    .full { grid-column:1 / -1; }
+    input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#111317; color:var(--ink); font-size:.92rem; }
+    textarea { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; min-height:110px; resize:vertical; }
+    input:focus, textarea:focus { outline:none; border-color:var(--accent); }
+    button, .link-btn { padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:#232730; color:var(--ink); font-size:.88rem; cursor:pointer; text-decoration:none; }
+    .btn-accent { background:var(--accent); color:#151311; border-color:transparent; font-weight:600; }
+    .btn-danger { border-color:rgba(224,108,117,.4); color:#ffb3b8; background:transparent; }
+    .list { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:#13151a; border:1px solid rgba(255,255,255,.05); }
+    .muted { color:var(--muted); font-size:.84rem; }
+    .msg { padding:12px 14px; border-radius:12px; font-size:.9rem; }
+    .ok { background:rgba(105,201,155,.12); border:1px solid rgba(105,201,155,.35); color:#b9f0d4; }
+    .err { background:rgba(224,108,117,.14); border:1px solid rgba(224,108,117,.4); color:#ffb3b8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Site Yönetimi</h1>
+        <div class="muted">site_data.json · tek kaynak</div>
+      </div>
+      <div class="actions">
+        <a class="link-btn" href="/" target="_blank">Siteyi Aç</a>
+        <form method="post" action="{{ url_for('admin_logout') }}" style="margin:0;">
+          <button type="submit">Çıkış</button>
+        </form>
+      </div>
+    </div>
+
+    {% if message %}<div class="msg ok">{{ message }}</div>{% endif %}
+    {% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+
+    <section class="card">
+      <h2>Şu An Okunan Kitap</h2>
+      <form method="post" class="grid">
+        <input type="hidden" name="action" value="reading">
+        <input name="reading_title" placeholder="Kitap adı" value="{{ data.currently_reading.title }}">
+        <input name="reading_author" placeholder="Yazar" value="{{ data.currently_reading.author }}">
+        <input name="reading_note" placeholder="Kısa not (opsiyonel)" value="{{ data.currently_reading.note }}">
+        <div class="full"><button class="btn-accent" type="submit">Okunan Kitabı Kaydet</button></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Yeni Blog / Kitap Yorumu</h2>
+      <form method="post" class="grid">
+        <input type="hidden" name="action" value="add_post">
+        <input name="post_title" placeholder="Başlık" required>
+        <input name="post_category" value="Book Review">
+        <input name="post_date" placeholder="December 22, 2026">
+        <input name="post_summary" placeholder="Özet / by Yazar">
+        <input class="full" name="post_image" placeholder="static/ altındaki görsel adı">
+        <textarea class="full" name="post_content" placeholder="İçerik"></textarea>
+        <div class="full"><button class="btn-accent" type="submit">Yazı Ekle</button></div>
+      </form>
+      <ul class="list">
+        {% for post in data.blog_posts %}
+          <li class="row">
+            <span>#{{ post.id }} — {{ post.title }} <span class="muted">({{ post.date }})</span></span>
+            <form method="post" style="margin:0;">
+              <input type="hidden" name="action" value="delete_post">
+              <input type="hidden" name="post_id" value="{{ post.id }}">
+              <button class="btn-danger" type="submit">Sil</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Yeni Proje</h2>
+      <form method="post" class="grid">
+        <input type="hidden" name="action" value="add_project">
+        <input name="proj_title" placeholder="Proje adı" required>
+        <input name="proj_category" placeholder="Kategori / Araçlar">
+        <input name="proj_description" placeholder="Kısa açıklama">
+        <input name="proj_link" placeholder="https://github.com/...">
+        <div class="full"><button class="btn-accent" type="submit">Proje Ekle</button></div>
+      </form>
+      <ul class="list">
+        {% for proj in data.projects %}
+          <li class="row">
+            <span>{{ proj.title }} <span class="muted">({{ proj.category }})</span></span>
+            <form method="post" style="margin:0;">
+              <input type="hidden" name="action" value="delete_project">
+              <input type="hidden" name="proj_index" value="{{ loop.index0 }}">
+              <button class="btn-danger" type="submit">Sil</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Ham JSON</h2>
+      <form method="post">
+        <input type="hidden" name="action" value="raw_json">
+        <textarea name="raw_json" style="min-height:220px;margin-bottom:10px;">{{ raw_json }}</textarea>
+        <button type="submit">JSON'u Kaydet</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Giriş</title>
+  <style>
+    :root { --bg:#121316; --card:#1a1c22; --ink:#f3efe8; --muted:#a7a29a; --line:#2c303a; --accent:#e0a96d; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(circle at top,#222633,var(--bg) 60%); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; padding:24px; }
+    .box { width:100%; max-width:380px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+    h1 { margin:0 0 6px; font-size:1.2rem; font-weight:600; }
+    p { margin:0 0 20px; color:var(--muted); font-size:.9rem; }
+    label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:6px; }
+    input { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:#111317; color:var(--ink); font-size:.95rem; margin-bottom:14px; }
+    input:focus { outline:none; border-color:var(--accent); }
+    button { width:100%; padding:11px; border:0; border-radius:10px; background:var(--accent); color:#151311; font-weight:600; cursor:pointer; }
+    .err { background:rgba(220,76,100,.14); border:1px solid rgba(220,76,100,.4); color:#ffb3c1; padding:10px 12px; border-radius:10px; font-size:.86rem; margin-bottom:14px; }
+  </style>
+</head>
+<body>
+  <form class="box" method="post">
+    <h1>Bükre Studio</h1>
+    <p>İçerik ve okuma listesi yönetimi</p>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <label for="password">Parola</label>
+    <input id="password" name="password" type="password" required autofocus>
+    <button type="submit">Giriş Yap</button>
+  </form>
+</body>
+</html>
