@@ -1,19 +1,26 @@
-from flask import Flask, render_template, abort
+import sys
+from flask import Flask, render_template, abort, request, jsonify
 
 app = Flask(__name__)
 
 # KİTAP VE BLOG YAZILARI LİSTESİ
 BLOG_POSTS = [
-        {
+    {
         "id": 6,
         "title": "Anne of Green Gables",
         "category": "Book Review",
         "date": "December 12, 2026",
         "image": "anne-with-an-e.jpeg",
         "summary": "by L. M. Montgomery",
-        "content": """ """
+        "content": """ When you read a book matters a great deal, because your mood and the stage of life you are in can deepen it or make it shallower. I think I read Anne of Green Gables both too late and right on time. Too late, because I didn't find it especially layered in a literary sense, and its magic might have been easier to fall for at a younger age. Right on time, because two months before my 25th birthday, it reminded me that imagination isn't only for children.
+
+First published in 1908, the novel follows Anne Shirley, an eleven-year-old orphan sent by mistake to an ageing brother and sister who had asked for a boy to help on their farm. Anne is a lot: talkative, dramatic and extremely extroverted. Yet the more I read, the more I saw how normal she is, and how close to the picture of a happy, healthy child. She is always looking for "scope for imagination", and it is what carries her through every hardship.
+
+This connects to the previous book I reviewed here, Kalk Bi Dopamin Demle by Serkan Karaismailoğlu and M. Ali Karaismailoğlu. That review touched on how endless scrolling drains our dopamine, and Anne made me think that imagination pays the price too. Our days are so full of distractions that we rarely leave our minds an empty space in which to imagine.
+
+I hope the dreams inside every child keep shining, and that they don't end with childhood but stay with the child within us."""
     },
-        {
+    {
         "id": 5,
         "title": "Kalk Bi Dopamin Demle",
         "category": "Book Review",
@@ -81,44 +88,52 @@ The narrative gently proves that changing the past is impossible, but changing o
 ]
 
 PROJECTS = [
-{
-    "title": "Customer Segmentation & RFM Analysis",
-    "category": "Data Analytics / Python",
-    "description": "A large-scale customer segmentation and RFM analysis project built with Python, Pandas, and K-Means clustering.",
-    "link": "https://github.com/BukrePakyildiz/bank-customer-segmentation"
-},
-{
-    "title": "Personal Flask Website",
-    "category": "Web Development / Python",
-    "description": "A Flask-based personal website where I share my thoughts, projects, and book notes.",
-    "link": "https://github.com/BukrePakyildiz/personal-flask-website"
-},
-{
-    "title": "AdventureWorks SQL Project",
-    "category": "Database / T-SQL",
-    "description": "A hands-on T-SQL project using the AdventureWorks database to demonstrate data-quality checks, reporting queries, triggers, stored procedures, and transaction management.",
-    "link": "https://github.com/BukrePakyildiz/AdventureWorks-SQL-Project"
-},
-{
-    "title": "Cosmetic Content Research",
-    "category": "Web Development / Python",
-    "description": "A Flask-based survey platform for comparing consumer responses to AI-generated and human-written cosmetic product content.",
-    "link": "https://github.com/BukrePakyildiz/cosmetic_content_research"
-},
-{
-    "title": "Credit Application Dropout Prediction",
-    "category": "Machine Learning / Python",
-    "description": "A machine learning project that analyzes credit application dropouts and compares Logistic Regression with Gradient Boosting models.",
-    "link": "https://github.com/BukrePakyildiz/credit-application-dropout-prediction"
-},
-{
-    "title": "Time Series Analysis: ARIMA & ARMA",
-    "category": "Data Analytics / Python",
-    "description": "A Python-based time series analysis project that models and evaluates temporal patterns using AR(2) and ARMA(1,1) methods.",
-    "link": "https://github.com/BukrePakyildiz/time-series-analysis-arima-arma"
-}
-
-
+    {
+        "category": "SAP SD · Python · SQL (DuckDB) · Looker Studio",
+        "title": "SAP Order-to-Cash Analysis: All You Need Cosmetics",
+        "description": (
+            "Investigated O2C delivery, warehouse, and return delays across ~34,000 orders "
+            "and 638M TL revenue on SAP SD tables (VBAK, VBAP, LIKP, VBRK) via Python & "
+            "DuckDB SQL, delivering Looker Studio insights and ~6.5M TL/year refund savings."
+        ),
+        "link": "https://github.com/BukrePakyildiz/sap-order-to-cash-analysis"
+    },
+    {
+        "title": "Customer Segmentation & RFM Analysis",
+        "category": "Data Analytics / Python",
+        "description": "A large-scale customer segmentation and RFM analysis project built with Python, Pandas, and K-Means clustering.",
+        "link": "https://github.com/BukrePakyildiz/bank-customer-segmentation"
+    },
+    {
+        "title": "Personal Flask Website",
+        "category": "Web Development / Python",
+        "description": "A Flask-based personal website where I share my thoughts, projects, and book notes.",
+        "link": "https://github.com/BukrePakyildiz/personal-flask-website"
+    },
+    {
+        "title": "AdventureWorks SQL Project",
+        "category": "Database / T-SQL",
+        "description": "A hands-on T-SQL project using the AdventureWorks database to demonstrate data-quality checks, reporting queries, triggers, stored procedures, and transaction management.",
+        "link": "https://github.com/BukrePakyildiz/AdventureWorks-SQL-Project"
+    },
+    {
+        "title": "Cosmetic Content Research",
+        "category": "Web Development / Python",
+        "description": "A Flask-based survey platform for comparing consumer responses to AI-generated and human-written cosmetic product content.",
+        "link": "https://github.com/BukrePakyildiz/cosmetic_content_research"
+    },
+    {
+        "title": "Credit Application Dropout Prediction",
+        "category": "Machine Learning / Python",
+        "description": "A machine learning project that analyzes credit application dropouts and compares Logistic Regression with Gradient Boosting models.",
+        "link": "https://github.com/BukrePakyildiz/credit-application-dropout-prediction"
+    },
+    {
+        "title": "Time Series Analysis: ARIMA & ARMA",
+        "category": "Data Analytics / Python",
+        "description": "A Python-based time series analysis project that models and evaluates temporal patterns using AR(2) and ARMA(1,1) methods.",
+        "link": "https://github.com/BukrePakyildiz/time-series-analysis-arima-arma"
+    }
 ]
 
 @app.route('/')
@@ -133,7 +148,6 @@ def blog():
 def projects():
     return render_template('projects.html', projects=PROJECTS)
 
-# TIKLANDIĞINDA İÇERİĞİ GÖRÜNTÜLEYECEĞİMİZ DETAY ROTASI
 @app.route('/blog/<int:post_id>')
 def post_detail(post_id):
     post = next((p for p in BLOG_POSTS if p["id"] == post_id), None)
@@ -141,8 +155,6 @@ def post_detail(post_id):
         abort(404)
     return render_template('post_detail.html', post=post)
 
-if __name__ == '__main__':
-    app.run()
 @app.route('/publications')
 def publications():
     return render_template('index.html')
@@ -151,3 +163,21 @@ def publications():
 def certifications():
     return render_template('certifications.html')
 
+@app.post('/api/chat')
+def api_chat():
+    if '/home/bukrep/mysite' not in sys.path:
+        sys.path.insert(0, '/home/bukrep/mysite')
+    from chat_helper import build_reply
+
+    data = request.get_json(silent=True) or {}
+    reply, err = build_reply(
+        data.get('message', ''),
+        blog_posts=BLOG_POSTS,
+        projects=PROJECTS,
+    )
+    if err:
+        return jsonify({'error': err}), 400
+    return jsonify({'reply': reply})
+
+if __name__ == '__main__':
+    app.run()

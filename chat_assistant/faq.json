@@ -1,0 +1,33 @@
+{
+  "isim": "Bükre Pakyıldız",
+  "rol": "Business Intelligence & Data Analytics",
+  "iletisim": "LinkedIn: https://www.linkedin.com/in/... | Email: ...",
+  "currently_reading": "Currently reading: <Kitap Adı> by <Yazar>.",
+  "rules": [
+    {
+      "keywords": ["how are you", "nasılsın", "naber"],
+      "en": "I'm doing great, thanks for asking! How can I help you explore Bükre's site?",
+      "tr": "İyiyim, teşekkürler! Bükre'nin sitesinde neye bakmak istersin?"
+    },
+    {
+      "keywords": ["what do you do", "ne iş yapıyorsun", "ne yaparsın"],
+      "en": "I help visitors navigate Bükre's projects, book reviews, and contact details.",
+      "tr": "Ziyaretçilerin Bükre'nin projelerini, kitap yorumlarını ve iletişim bilgilerini bulmasına yardımcı oluyorum."
+    },
+    {
+      "keywords": ["currently reading", "reading now", "şu an", "okuduğun kitap", "hangi kitabı okuyor"],
+      "en": "Currently reading: <Kitap Adı> by <Yazar>. You can also check the Blog page for recent reviews!",
+      "tr": "Şu an okuduğum kitap: <Kitap Adı> (<Yazar>). Son yorumlar için Blog sayfasına da bakabilirsin!"
+    },
+    {
+      "keywords": ["where is bukre working", "work", "company", "nerede çalışıyor", "çalışıyorsun"],
+      "en": "For Bükre's current role and experience, check the LinkedIn profile or homepage bio.",
+      "tr": "Bükre'nin güncel rolü ve deneyimi için LinkedIn profiline veya ana sayfadaki özet bölüme bakabilirsin."
+    },
+    {
+      "keywords": ["cat", "kedi", "why cat", "ne alaka"],
+      "en": "The cat is just a cozy mascot for this corner of the website! Ask me about projects, books, or contact.",
+      "tr": "Kedi bu sitenin küçük maskotu! Projeler, kitaplar veya iletişim hakkında sorabilirsin."
+    }
+  ]
+}
