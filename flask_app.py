@@ -158,10 +158,9 @@ def admin_login():
     error = None
     if request.method == "POST":
         password = request.form.get("password", "")
-        if expected and secrets.compare_digest(password, expected):
+        if expected and secrets.compare_digest(password.encode("utf-8"), expected.encode("utf-8")):
             session["is_admin"] = True
-            next_url = request.args.get("next") or url_for("admin_panel")
-            return redirect(next_url)
+            return redirect(url_for("admin_panel"))
         error = "Parola hatalı veya ADMIN_PASSWORD tanımlı değil."
     return render_template("admin_login.html", error=error)
 

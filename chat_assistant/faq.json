@@ -1,41 +1,64 @@
-cat << 'EOF' > ~/mysite/faq.json
 {
   "isim": "Bükre Pakyıldız",
   "rol": "Business Intelligence & Data Analytics",
   "bio": "I work on data analytics, SAP SD / Order-to-Cash analysis, SQL, Python, and machine learning projects. This site collects my portfolio projects, book reviews, and certifications.",
-  "iletisim": "LinkedIn: https://www.linkedin.com/in/<kullanici-adin> | GitHub: https://github.com/BukrePakyildiz | Email: pakyildiz.bukre@gmail.com",
-  "currently_reading": "<MAİ VE SİYAH> by <HALİT ZİYA UŞAKLIGİL>",
+  "iletisim": "LinkedIn: https://www.linkedin.com/in/bukrepakyildiz | GitHub: https://github.com/BukrePakyildiz | Email: pakyildiz.bukre@gmail.com",
   "rules": [
     {
-      "keywords": ["how are you", "nasılsın", "naber"],
+      "keywords": [
+        "how are you",
+        "nasılsın",
+        "naber"
+      ],
       "en": "I'm doing great, thanks for asking! How can I help you explore Bükre's site?",
       "tr": "İyiyim, teşekkürler! Bükre'nin sitesinde neye bakmak istersin?"
     },
     {
-      "keywords": ["what do you do", "ne iş yapıyorsun", "ne yaparsın", "bio", "about", "hakkında"],
+      "keywords": [
+        "what do you do",
+        "ne iş yapıyorsun",
+        "ne yaparsın",
+        "bio",
+        "hakkında"
+      ],
       "en": "Bükre Pakyıldız works in data analytics and business intelligence (Python, SQL, SAP SD / O2C, ML). Ask about her projects, book reviews, or contact links!",
       "tr": "Bükre Pakyıldız veri analitiği ve iş zekâsı alanında (Python, SQL, SAP SD / O2C, ML) çalışıyor. Projeleri, kitap yorumları veya iletişim bilgileri hakkında sorabilirsin!"
     },
     {
-      "keywords": ["currently reading", "reading now", "şu an", "okuduğun kitap", "hangi kitabı okuyor"],
-      "en": "Currently reading: <Kitap Adı> by <Yazar>. You can also check the Blog page for recent book reviews.",
-      "tr": "Şu an okuduğum kitap: <Kitap Adı> (<Yazar>). Diğer yorumlar için Blog sayfasına da bakabilirsin."
+      "keywords": [
+        "where is bukre working",
+        "work",
+        "company",
+        "nerede çalışıyor",
+        "çalışıyorsun",
+        "experience"
+      ],
+      "en": "For Bükre's current role and full experience, check LinkedIn: https://www.linkedin.com/in/bukrepakyildiz",
+      "tr": "Bükre'nin güncel rolü ve deneyimi için LinkedIn profiline bakabilirsin: https://www.linkedin.com/in/bukrepakyildiz"
     },
     {
-      "keywords": ["where is bukre working", "work", "company", "nerede çalışıyor", "çalışıyorsun", "experience"],
-      "en": "For Bükre's current role and full experience, check LinkedIn: https://www.linkedin.com/in/<kullanici-adin>",
-      "tr": "Bükre'nin güncel rolü ve deneyimi için LinkedIn profiline bakabilirsin: https://www.linkedin.com/in/<kullanici-adin>"
+      "keywords": [
+        "linkedin",
+        "github",
+        "email",
+        "mail",
+        "contact",
+        "iletişim",
+        "eposta",
+        "ulaş"
+      ],
+      "en": "LinkedIn: https://www.linkedin.com/in/bukrepakyildiz | GitHub: https://github.com/BukrePakyildiz | Email: pakyildiz.bukre@gmail.com",
+      "tr": "LinkedIn: https://www.linkedin.com/in/bukrepakyildiz | GitHub: https://github.com/BukrePakyildiz | E-posta: pakyildiz.bukre@gmail.com"
     },
     {
-      "keywords": ["linkedin", "github", "email", "mail", "contact", "iletişim", "eposta", "ulaş"],
-      "en": "LinkedIn: https://www.linkedin.com/in/<bukrepakyildiz> | GitHub: https://github.com/BukrePakyildiz | Email: pakyildiz.bukre@gmail.com",
-      "tr": "LinkedIn: https://www.linkedin.com/in/<bukrepakyildiz> | GitHub: https://github.com/BukrePakyildiz | E-posta: pakyildiz.bukre@gmail.com"
-    },
-    {
-      "keywords": ["cat", "kedi", "why cat", "ne alaka"],
+      "keywords": [
+        "cat",
+        "kedi",
+        "why cat",
+        "ne alaka"
+      ],
       "en": "The cat is just a cozy mascot for this corner of the website! Ask me about projects, books, or contact.",
       "tr": "Kedi bu sitenin küçük maskotu! Projeler, kitaplar veya iletişim hakkında sorabilirsin."
     }
   ]
 }
-EOF

@@ -9,14 +9,25 @@ STOPWORDS = {
     "bir", "için", "ile", "gibi", "nasıl", "nedir", "kim", "kimdir", "var", "yok"
 }
 
+TR_PATTERN = re.compile(
+    r"\b(hangi|nedir|ne|neler\w*|neden|kim\w*|nasil|nerede|var mi|kitap\w*|proje(?!ct)\w*|mezun|selam|merhaba|"
+    r"deneyim\w*|sertifika\w*|iletisim\w*|oku(du|yor|mus)\w*|staj\w*|kedi|tesekkur\w*|sagol|bilgi|hakkinda)\b"
+)
+
+
+def is_turkish(text):
+    # "Bükre Pakyıldız" adı İngilizce cümlede de geçebilir; dili belirlerken sayma
+    t = re.sub(r"\b(bükre|pakyıldız)\b", " ", text.lower())
+    return bool(re.search(r"[çğıöşü]", t)) or bool(TR_PATTERN.search(t))
+
+
+def has_word(text, *keys):
+    return any(re.search(rf"\b{re.escape(k)}\b", text) for k in keys)
+
+
 def build_reply(user_msg, blog_posts=None, projects=None, currently_reading=None):
     _msg_low = (user_msg or "").lower().strip()
-    _tr_words = [
-        "hangi", "nedir", "kim", "nasıl", "kitap", "projeler", "projeleri", "projesi",
-        "mezun", "selam", "merhaba", "son", "var mı", "deneyim", "sertifika"
-    ]
-    _has_tr_proje = bool(re.search(r"\bproje[a-zçğıöşü]*", _msg_low))
-    _is_tr = any(ch in _msg_low for ch in "çğıöşü") or bool(re.search(r"(hangi|nedir|kim|nasıl|neler|kitap|kitaplar|proje|projeler|projeleri|projesi|mezun|selam|merhaba|son|deneyim|sertifika|iletisim|iletişim)", _msg_low)) or ("var mı" in _msg_low)
+    _is_tr = is_turkish(_msg_low)
 
     # 1) Şu an okunan kitap (sadece "şu an / currently" sorularında)
     _is_past_book = any(k in _msg_low for k in ["okumuş", "bitir", "yorum", "review", "last book", "finished"])
@@ -36,7 +47,7 @@ def build_reply(user_msg, blog_posts=None, projects=None, currently_reading=None
             return f"Currently reading: {_title}{author_part}{note_part}.", None
 
     # 1b) SAP & ERP deneyimi
-    if any(k in _msg_low for k in ["sap", "erp", "btp", "s/4", "sd", "fiori"]):
+    if has_word(_msg_low, "sap", "erp", "btp", "s/4", "sd", "fiori"):
         if _is_tr:
             return (
                 "Bükre'nin ana odak alanlarından biri SAP ve ERP süreçleri: SAP Modül Temelleri, "
@@ -67,6 +78,35 @@ def build_reply(user_msg, blog_posts=None, projects=None, currently_reading=None
             return "Bükre'ye doğrudan şu kanallardan ulaşabilirsin: pakyildiz.bukre@gmail.com | linkedin.com/in/bukrepakyildiz", None
         return "You can reach Bükre directly at: pakyildiz.bukre@gmail.com | linkedin.com/in/bukrepakyildiz", None
 
+    # 1e) Deneyim / stajlar
+    if has_word(_msg_low, "work", "worked", "job", "experience", "intern", "internship", "internships") or any(
+        k in _msg_low for k in ["staj", "deneyim", "çalıştı", "calisti"]
+    ):
+        if _is_tr:
+            return (
+                "Bükre 2026 yazında Yeditepe Taahhüt'te Muhasebe ve İş Operasyonları stajı, "
+                "2025 yazında Happy Center'da Bilgi Teknolojileri stajı yaptı. Detaylar ana sayfada."
+            ), None
+        return (
+            "Bükre interned in Accounting & Business Operations at Yeditepe Taahhüt (summer 2026) and in "
+            "Information Technology at Happy Center (summer 2025). See the homepage for details."
+        ), None
+
+    # 1f) Yayın
+    if any(k in _msg_low for k in ["publish", "publication", "yayın", "bildiri", "makale"]):
+        if _is_tr:
+            return "Bükre'nin bildiri özeti 20. İstanbul Bilişim Kongresi'nde (2026) yayımlandı. PDF linki ana sayfada.", None
+        return "Bükre's abstract was published at the 20th Istanbul Informatics Congress (2026). The PDF link is on the homepage.", None
+
+    # 1g) Diller
+    if has_word(_msg_low, "speak", "english", "turkish", "ingilizce") or "hangi dil" in _msg_low:
+        return ("Bükre'nin ana dili Türkçe, İngilizcesi C1 seviyesinde." if _is_tr
+                else "Bükre is a native Turkish speaker with C1 English."), None
+
+    # 1h) Teşekkür
+    if has_word(_msg_low, "thanks", "thank", "thx", "sağol", "sagol") or "teşekkür" in _msg_low or "tesekkur" in _msg_low:
+        return ("Rica ederim! 🐱" if _is_tr else "You're welcome! 🐱"), None
+
     # 2) Projeler
     if any(k in _msg_low for k in ["proje", "project", "github", "çalışma"]):
         projs = projects or []
@@ -77,7 +117,7 @@ def build_reply(user_msg, blog_posts=None, projects=None, currently_reading=None
             link = f" — {top.get('link')}" if top.get("link") else ""
             return (f"Son proje: {top.get('title')}{link}" if _is_tr else f"Latest project: {top.get('title')}{link}"), None
         lines = [f"- {pr.get('title')}" for pr in projs[:7] if pr.get("title")]
-        header = "Projeler:" if (_is_tr and "projects" not in _msg_low) else "Projects:"
+        header = "Projeler:" if _is_tr else "Projects:"
         return header + "\n" + "\n".join(lines), None
 
     # 3) Kimlik / eğitim / özgeçmiş
@@ -103,9 +143,7 @@ def build_reply(user_msg, blog_posts=None, projects=None, currently_reading=None
         return None, "Message too long (max 500 chars)."
 
     q = msg.lower().strip()
-    is_tr = bool(re.search(r"[çğıöşü]", q)) or any(
-        w in q.split() for w in ("merhaba", "selam", "kim", "kimdir", "nedir", "proje", "projeler", "kitap", "oku", "okuyor", "iletişim", "adın", "nasılsın", "kedi")
-    )
+    is_tr = is_turkish(q)
 
     faq_path = Path.home() / "mysite" / "faq.json"
     try:
@@ -126,7 +164,7 @@ def build_reply(user_msg, blog_posts=None, projects=None, currently_reading=None
     # 1) Custom FAQ rules from faq.json (highest priority)
     for rule in faq.get("rules", []):
         kws = [k.lower() for k in rule.get("keywords", [])]
-        if any(kw in qn for kw in kws):
+        if has_word(qn, *kws):
             return (rule.get("tr") if is_tr else rule.get("en")) or rule.get("en"), None
 
     # 2) Greetings

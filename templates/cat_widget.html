@@ -131,7 +131,10 @@
     try {
       sessionStorage.setItem(OPEN_KEY, isOpen ? "1" : "0");
     } catch {}
-    if (isOpen) input.focus();
+    if (isOpen) {
+      log.scrollTop = log.scrollHeight;
+      input.focus();
+    }
   }
 
   function renderMsg(text, who) {
@@ -149,6 +152,7 @@
   try {
     if (sessionStorage.getItem(OPEN_KEY) === "1") {
       box.style.display = "block";
+      log.scrollTop = log.scrollHeight;
     }
   } catch {}
 
