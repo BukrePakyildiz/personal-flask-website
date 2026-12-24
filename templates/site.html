@@ -1,0 +1,608 @@
+{% raw %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% endraw %}{{ title }}{% raw %}</title>
+<meta name="description" content="Bükre Pakyıldız, business analyst for SAP and ERP processes in Istanbul: projects, experience, certificates, book and film reviews.">
+<link rel="icon" href="/static/kuzey.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<percentage>';inherits:true;initial-value:0%}
+:root{color-scheme:light;--hero:#12503a;--hink:#ffe6ec;--ink:#3b0f33;--head:#4a1540;--proj:#4a1540;--jour:#ffd0da;--exp:#c4122f;--wish:#12503a;--wink:#ffe6ec;--foot:#2f0b29;--light:#ffa9bd;--btn:#c4122f;--btn2:#4a1540}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--hero);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(46px,9.4vw,150px);line-height:.88;letter-spacing:-.03em}
+p{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+header b a{padding:0}
+.w{width:min(1480px,100% - 40px);margin-inline:auto}
+section{position:relative}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;border:0;font:700 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;background:var(--btn);color:#fff}
+.btn.b{background:var(--btn2)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cap{position:relative}
+.cap>canvas.sn{position:absolute;left:-4px;top:-22px;width:calc(100% + 8px);height:30px;pointer-events:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+section>.w,.board{position:relative;z-index:2}
+.drift{display:block;width:100%;height:70px;position:absolute;left:0;bottom:-1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.eye{transform-origin:50px 50px;animation:blink 5.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+</style>
+</head>
+<body>
+<!-- Kuzey: silver British Shorthair, green eyes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="kh" viewBox="0 0 100 92"><path d="M9 42Q6 14 14 5q15 4 27 16zM91 42q3-28-5-37-15 4-27 16z" fill="#a3a0a1"/><path d="M15 30q-2-11 1-17 8 3 14 9zM85 30q2-11-1-17-8 3-14 9z" fill="#dcb9b4"/><path d="M50 13C79 13 96 31 96 54S78 91 50 91 4 77 4 54 21 13 50 13z" fill="#bdbabb"/><path d="M4 54q0-16 10-27 1 20-2 38-8-4-8-11zM96 54q0-16-10-27-1 20 2 38 8-4 8-11z" fill="#979395"/><path d="M50 58c17 0 30 7 30 18S66 91 50 91 20 87 20 76s13-18 30-18z" fill="#ece7e3"/><path d="M39 14q0 11 4 18l3-3V13zM61 14q0 11-4 18l-3-3V13zM29 18q1 9 6 14l1-15zM71 18q-1 9-6 14l-1-15z" fill="#565254"/><path d="M7 62l13 2M8 70l12-1M93 62l-13 2M92 70l-12-1" stroke="#777375" stroke-width="2.500" stroke-linecap="round"/>
+<g class="eye"><circle cx="29" cy="50" r="11.500" fill="#4d484a"/><circle cx="71" cy="50" r="11.500" fill="#4d484a"/><circle cx="29" cy="50" r="10" fill="#6f7a35"/><circle cx="71" cy="50" r="10" fill="#6f7a35"/><path d="M20 53a10 10 0 0 0 18 0q-9 5-18 0zM62 53a10 10 0 0 0 18 0q-9 5-18 0z" fill="#9c9a4c"/><ellipse cx="29" cy="50.500" rx="6.600" ry="7.600" fill="#221f20"/><ellipse cx="71" cy="50.500" rx="6.600" ry="7.600" fill="#221f20"/><circle cx="32.500" cy="46.500" r="2.600" fill="#fff"/><circle cx="74.500" cy="46.500" r="2.600" fill="#fff"/><path d="M16 50a13 13 0 0 1 26 0q-13-10-26 0zM58 50a13 13 0 0 1 26 0q-13-10-26 0z" fill="#a19d9f"/></g>
+<path d="M44 63q6-3 12 0-1 6-6 7-5-1-6-7z" fill="#b9675c"/><path d="M50 70v4M50 74q-5 6-11 2M50 74q5 6 11 2" stroke="#4a4547" stroke-width="2.300" fill="none" stroke-linecap="round"/><path d="M27 72L2 68M27 77L4 82M73 72l25-4M73 77l23 5" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></symbol>
+<symbol id="hat" viewBox="0 0 100 60"><path d="M14 46Q26 4 74 5 92 8 88 24 78 20 84 46z" fill="#c4122f"/><rect x="8" y="42" width="82" height="16" rx="8" fill="#fff" stroke="#e6d9dc"/><circle cx="89" cy="25" r="9" fill="#fff" stroke="#e6d9dc"/></symbol>
+<symbol id="kback" preserveAspectRatio="none" viewBox="0 0 230 250"><path d="M112 226Q66 240 22 232" stroke="#a5a2a3" stroke-width="31" stroke-linecap="round" fill="none"/><path d="M92 222Q58 228 24 223" stroke="#6a6668" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M36 233l-14-1" stroke="#4d494b" stroke-width="31" stroke-linecap="round"/><path d="M78 236C52 206 56 142 92 108c22-20 42-26 72-22 34 8 48 56 50 98 1 34-6 54-34 56-32 3-74 5-102-4z" fill="#b1aeaf"/><path d="M80 235C56 206 60 144 96 108c10-9 20-15 30-19-26 34-42 88-28 147z" fill="#6f6b6d"/><path d="M104 232C94 180 106 128 136 88l-10 1C98 122 84 180 98 235z" fill="#8c888a"/><path d="M150 240q-2-34 30-46 28 6 30 26-6 22-60 20z" fill="#a19e9f"/><path d="M152 239q4-28 30-40" stroke="#7a7678" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M118 82q34 22 76 8l8 26q-46 14-92-10z" fill="#9b9799"/><use href="#kh" x="100" y="2" width="112" height="103"/></symbol>
+<symbol id="kfront" preserveAspectRatio="none" viewBox="0 0 135 150"><path d="M98 132q28 4 26-16" stroke="#8a8688" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M125 118l-1-3" stroke="#4d494b" stroke-width="15" stroke-linecap="round"/><path d="M62 64c34 0 48 34 46 62-1 16-14 20-46 20s-45-4-46-20c-2-28 12-62 46-62z" fill="#aaa7a8"/><path d="M62 72c16 0 23 18 23 40s-6 30-23 30-23-8-23-30 7-40 23-40z" fill="#e2dedb"/><path d="M18 112q8 4 14 2M17 122q8 4 14 2M106 112q-8 4-14 2M107 122q-8 4-14 2" stroke="#6a6668" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="46" cy="143" rx="15" ry="7" fill="#c9c6c6"/><ellipse cx="78" cy="143" rx="15" ry="7" fill="#c9c6c6"/><path d="M26 74q36 18 72 0l3 13q-39 18-78 0z" fill="#c4122f"/><path d="M78 84l15-4 5 30-14 3z" fill="#9d0e25"/><use href="#kh" x="12" y="0" width="100" height="92"/></symbol>
+<symbol id="kloaf" viewBox="0 0 250 160"><path d="M214 142q32-2 26-34" stroke="#8a8688" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M240 110l-1-5" stroke="#4d494b" stroke-width="22" stroke-linecap="round"/><path d="M58 158C46 96 88 56 144 56c58 0 88 44 88 102z" fill="#b1aeaf"/><path d="M92 74c40-26 102-22 126 24-34-22-84-28-126-24z" fill="#6f6b6d"/><path d="M168 74q12 14 8 32M192 86q10 14 6 30M144 72q12 12 9 28" stroke="#7d797b" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="116" cy="152" rx="24" ry="8" fill="#d0cdcd"/><use href="#kh" x="6" y="42" width="122" height="112"/><use href="#hat" x="14" y="0" width="112" height="67"/></symbol>
+</defs></svg>
+
+<style>
+header{position:relative;z-index:5;background:var(--head);color:#fff}
+header .w{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:14px}
+header b{font:900 25px Gabarito,sans-serif;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:0 20px}
+header a{color:#fff;text-decoration:none;font-weight:600;padding:8px 0}
+header nav a:hover{text-decoration:underline;text-decoration-color:var(--light);text-decoration-thickness:3px}
+#flake{min-height:44px;padding:0;border:0;background:none;color:var(--light);font:600 17px Figtree,sans-serif;cursor:pointer}
+header :focus-visible{outline-color:var(--light)}
+#wire{position:absolute;left:0;top:100%;width:100%;height:54px;overflow:hidden;pointer-events:none}
+#wire svg{display:block;height:54px}
+.bulb{animation:tw 3.2s infinite}
+@keyframes tw{0%,60%,100%{opacity:1}75%{opacity:.35}}
+</style>
+<header>
+  <div class="w"><b><a href="#top">bükre pakyıldız</a></b>
+    <nav><a href="#work">Projects</a><a href="#path">Experience</a><a href="#certs">Certificates</a><a href="#library">Books &amp; films</a><a href="#wishes">Wishes</a><button id="flake" type="button">Stop snow</button></nav>
+  </div>
+  <div id="wire" aria-hidden="true"></div>
+</header>
+
+<main id="home">
+<style>
+#top{padding:78px 0 120px;color:var(--hink)}
+#top .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,37%);gap:32px}
+h1{font-weight:900;font-size:clamp(52px,12.1vw,196px);line-height:.84;letter-spacing:-.045em;position:relative;z-index:0}
+h1 span{display:block;white-space:nowrap}
+#top .g>div:first-child{padding-top:36px}
+.role{font-weight:700;font-size:18px;margin:22px 0 10px}
+.hi{max-width:54ch;font-size:18px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#globe{position:relative;width:min(100%,540px);margin:calc(-1*clamp(52px,10vw,160px)) 0 0 auto;align-self:start;z-index:3;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#globe svg{display:block;width:100%;height:auto;overflow:visible}
+#gs{position:absolute;left:8.93%;top:4.7%;width:82.14%;aspect-ratio:1;border-radius:50%;pointer-events:none}
+#shake{position:absolute;left:50%;bottom:3.6%;transform:translateX(-50%);background:var(--light);color:var(--ink);min-height:44px;white-space:nowrap}
+#count{position:absolute;left:0;right:0;bottom:13.5%;text-align:center;color:#fff;font:800 clamp(17px,2.2vw,23px) Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+.ferry{animation:sail 16s ease-in-out infinite alternate}
+@keyframes sail{from{transform:translateX(-26px)}to{transform:translateX(44px)}}
+@media(max-width:820px){#top{padding-top:72px}#top .g{grid-template-columns:minmax(0,1fr)}h1{font-size:14.6vw}#top .g>div:first-child{padding-top:10px}#globe{margin:0 auto}}
+</style>
+<section id="top">
+  <div class="w">
+    <h1><span>Green moods,</span> <span>clear systems,</span> <span>little notes.</span></h1>
+    <div class="g"><div>
+      <p class="role">Business analyst for SAP and ERP processes, Istanbul</p>
+      <p class="hi">Hi, I'm Bükre! I'm an MIS graduate who likes making business processes run smoothly with the right systems behind them, from ERP-supported invoice-to-payment workflows to SAP and SAP BTP. Outside of work, I'm usually reading, collecting small ideas, and tending this little corner of the internet.</p>
+      <div class="go"><a class="btn cap" href="#projects">See projects</a><a class="btn b cap" href="#contact">Get in touch</a></div>
+    </div>
+    <div id="globe">
+      <svg viewBox="0 0 560 660" role="img" aria-label="A snow globe with a small Istanbul inside: Galata Tower, the Maiden's Tower, a ferry and Kuzey, a grey cat with green eyes">
+        <defs>
+          <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a5c"/><stop offset=".45" stop-color="#5f6f9c"/><stop offset=".68" stop-color="#f3a08f"/></linearGradient>
+          <clipPath id="ball"><circle cx="280" cy="261" r="230"/></clipPath>
+        </defs>
+        <ellipse cx="280" cy="642" rx="215" ry="15" fill="#000" fill-opacity=".16"/>
+        <g clip-path="url(#ball)">
+          <rect width="560" height="520" fill="url(#dusk)"/>
+          <circle cx="385" cy="128" r="30" fill="#fff3cf"/>
+          <path d="M40 330C90 285 130 300 175 268S260 262 300 288S400 262 440 280S500 300 540 290V400H40Z" fill="#3a4373"/>
+          <g fill="#2a2f59"><path d="M330 292h26v40h-26zM356 280h30v52h-30zM386 296h24v36h-24zM410 284h34v48h-34zM444 300h28v32h-28zM472 292h30v40h-30zM62 300h28v34H62zM90 288h26v46H90zM116 298h26v36h-26zM212 288h26v46h-26zM238 300h30v34h-30zM268 290h26v44h-26z"/></g>
+          <g fill="#ffd45e" id="win"></g>
+          <!-- Galata Tower -->
+          <path d="M150 340V208h58v132z" fill="#d9b48a"/><path d="M184 208h24v132h-24z" fill="#b98d68"/>
+          <path d="M143 196h72v14h-72zM150 172h58v24h-58z" fill="#e8c9a2"/><path d="M184 172h24v24h-24z" fill="#c39a74"/>
+          <path d="M145 172L179 100L213 172Z" fill="#48618c"/><path d="M179 100L213 172H184Z" fill="#334a72"/><path d="M178 82h3v22h-3z" fill="#ffd45e"/>
+          <path d="M179 100L160 140Q170 134 176 141Q183 133 190 140Q194 136 198 140Z" fill="#fff"/><path d="M140 197q18-9 37-3t42 1v6h-79z" fill="#fff"/>
+          <g fill="#ffd45e"><path d="M158 178h8v14h-8zM174 178h8v14h-8zM192 178h8v14h-8zM172 232q6-9 12 0v16h-12zM172 280q6-9 12 0v16h-12z"/></g>
+          <!-- sea -->
+          <rect x="30" y="332" width="500" height="180" fill="#1f6a86"/>
+          <path d="M30 352q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V520H30Z" fill="#18566f"/>
+          <!-- Maiden's Tower -->
+          <path d="M370 372q50-20 104 0l8 10H360Z" fill="#6d5a62"/><path d="M384 346h72v24h-72z" fill="#f4e6d6"/><path d="M380 346l8-12h64l8 12z" fill="#b5463f"/><path d="M406 296h26v40h-26z" fill="#fff6ea"/><path d="M402 292h34v7h-34z" fill="#b5463f"/><path d="M406 292q13-26 26 0z" fill="#48618c"/><path d="M418 262h2v18h-2z" fill="#fff"/>
+          <g fill="#ffd45e"><path d="M415 308h8v12h-8zM394 354h8v9h-8zM414 354h8v9h-8zM434 354h8v9h-8z"/></g>
+          <path d="M384 335q18-7 36-2t36 1l4 5h-79z" fill="#fff"/>
+          <!-- ferry -->
+          <g class="ferry"><path d="M150 388h150l-16 24H168Z" fill="#7b1c2c"/><path d="M152 380h146v10H152z" fill="#fff"/><path d="M168 362h112v18H168z" fill="#fffaf0"/><path d="M182 347h78v15h-78z" fill="#fffaf0"/><path d="M212 324h20v23h-20z" fill="#ffc52e"/><path d="M212 324h20v7h-20z" fill="#43091f"/><g fill="#2d5d7a"><path d="M175 367h10v8h-10zM191 367h10v8h-10zM207 367h10v8h-10zM223 367h10v8h-10zM239 367h10v8h-10zM255 367h10v8h-10zM190 351h9v7h-9zM206 351h9v7h-9zM236 351h9v7h-9z"/></g><path d="M180 346q20-6 34 0zM234 346q14-5 28 0z" fill="#fff"/></g>
+          <!-- snowy shore -->
+          <path d="M20 442Q110 402 210 428T400 424T560 440V520H20Z" fill="#fff"/><path d="M20 468Q150 440 290 462T560 466V520H20Z" fill="#dcecf5"/>
+          <!-- tree -->
+          <path d="M374 440h12v18h-12z" fill="#6b3a2a"/><path d="M380 350l32 44h-16l24 28h-18l20 22h-84l20-22h-18l24-28h-16z" fill="#0d5a45"/>
+          <g fill="#c4122f"><circle cx="370" cy="396" r="5"/><circle cx="394" cy="414" r="5"/><circle cx="362" cy="434" r="5"/></g><g fill="#ffd45e"><circle cx="386" cy="384" r="4"/><circle cx="372" cy="416" r="4"/><circle cx="398" cy="436" r="4"/><path d="M380 336l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></g>
+          <!-- cat -->
+          <use href="#kfront" x="214" y="362" width="118" height="111"/>
+        </g>
+        <circle cx="280" cy="261" r="230" fill="none" stroke="#fff" stroke-width="7"/>
+        <path d="M96 210A195 195 0 0 1 190 92" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="13" stroke-linecap="round"/><circle cx="84" cy="248" r="7" fill="#fff" fill-opacity=".75"/>
+        <path d="M118 470Q280 520 442 470L478 616Q280 668 82 616Z" style="fill:var(--btn)"/><path d="M118 470Q280 520 442 470L447 490Q280 542 113 490Z" fill="#000" fill-opacity=".25"/>
+      </svg>
+      <canvas id="gs" aria-hidden="true"></canvas>
+      <div id="count" role="timer">2027 is coming</div>
+      <button class="btn" id="shake" type="button">Shake the globe</button>
+    </div></div>
+  </div>
+  <svg class="drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q160 0 340 28T700 22T1010 30T1200 14V70H0Z" fill="#fff"/><path d="M0 50Q180 22 360 44T720 40T1020 48T1200 34V70H0Z" style="fill:var(--proj)"/></svg>
+</section>
+
+<style>
+#projects{background:var(--proj);color:#fff;padding:70px 0 130px}
+#projects .btn:focus-visible,#projects a:focus-visible{outline-color:var(--light)}
+.lead{max-width:62ch;margin-top:14px;font-size:18px}
+#route{position:relative;margin:92px 0 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#route::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#fff 0 22px,#ffffff55 22px 34px)}
+#route div{padding:36px 18px 0 0;position:relative}
+#route div::before{content:"";position:absolute;left:0;top:-9px;width:26px;height:26px;border-radius:50%;background:var(--light);border:6px solid var(--proj);box-shadow:0 0 0 3px var(--light)}
+#route h3{font-weight:800;font-size:24px}
+#route svg{position:absolute;left:0;top:-68px;width:70px;animation:ride 11s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes ride{0%,8%{left:0}34%,44%{left:calc(33.33% - 10px)}70%,80%{left:calc(66.66% - 10px)}100%{left:calc(100% - 70px)}}
+.figs{display:flex;flex-wrap:wrap;gap:18px 60px;margin:50px 0 34px}
+.figs p:first-child{flex:1 0 100%}
+.figs p:first-child b{font-size:clamp(70px,22.5vw,370px);line-height:.8;letter-spacing:-.055em;margin-left:-.03em;white-space:nowrap;padding-bottom:.08em}
+.figs b{display:block;font:900 clamp(30px,5.4vw,66px)/1 Gabarito,sans-serif;color:var(--light)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;margin-top:54px;border-top:2px solid #ffffff40}
+.more a{display:block;padding:18px 0;border-bottom:2px solid #ffffff40;text-decoration:none}
+.more a:hover h3{color:var(--light)}
+.more h3{font-weight:800;font-size:21px;margin-bottom:4px}
+@media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}#route h3{font-size:19px}#route p{font-size:15px}}
+</style>
+<section id="projects">
+  <div class="w">
+    <h2>Where does a parcel lose its time?</h2>
+    <p class="lead">In my All You Need Cosmetics project I modelled about 34,000 synthetic orders on SAP order-to-cash tables with Python, then used DuckDB SQL and Looker Studio to find where deliveries and returns slow down.</p>
+    <div id="route">
+      <svg viewBox="0 0 70 64" aria-hidden="true"><path d="M6 24h58v38H6z" fill="#c4122f"/><path d="M2 14h66v14H2z" fill="#e0304c"/><path d="M29 14h12v48H29z" fill="#ffd45e"/><path d="M35 14C10 14 14-4 26 2q8 4 9 12q1-8 9-12c12-6 16 12-9 12z" fill="#ffd45e"/></svg>
+      <div><h3>Order</h3><p>VBAK, VBAP</p></div><div><h3>Delivery</h3><p>LIKP</p></div><div><h3>Billing</h3><p>VBRK</p></div>
+    </div>
+    <div class="figs"><p><b>~6.5M TL</b>in avoidable refunds a year, found in the synthetic data</p><p><b>~34,000</b>synthetic orders</p><p><b>638M TL</b>modelled revenue</p></div>
+    <a class="btn cap" href="https://github.com/BukrePakyildiz/sap-order-to-cash-analysis" target="_blank" rel="noopener">Read the SAP project</a>
+    <p style="margin-top:34px;font-size:19px;font-weight:600"><a href="#work">See all projects</a></p>
+  </div>
+  <svg class="drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26Q200 52 420 22T820 30T1200 20V70H0Z" fill="#fff"/><path d="M0 42Q200 66 420 40T820 46T1200 38V70H0Z" style="fill:var(--jour)"/></svg>
+</section>
+
+<style>
+#journal{background:var(--jour);padding:64px 0 0}
+#journal .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+#shelf{display:flex;align-items:flex-end;gap:5px;margin-top:80px}
+.sp{flex:0 1 104px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0 14px;text-decoration:none;font:800 24px/1.1 Gabarito,sans-serif;border-radius:5px 5px 0 0;transition:transform .2s;white-space:nowrap}
+.sp span{writing-mode:vertical-rl;margin:auto}
+.sp .em{max-width:70%;height:auto;flex:none}
+.sp .hrt{width:22px;max-width:60%;flex:none}
+.sp:hover,.sp:focus-visible{transform:translateY(-14px)}
+#shelf>svg{flex:0 1 330px;margin-left:auto;align-self:flex-end}
+.board{height:22px;background:var(--ink)}
+.now{background:var(--ink);color:#fff;border-radius:6px 20px 20px 6px;padding:26px 28px;border-left:12px solid #1c5fa8}
+.now h3{font-weight:900;font-size:34px;margin:4px 0}
+@media(max-width:760px){#journal .top{grid-template-columns:minmax(0,1fr)}#shelf>svg{display:none}.sp{flex:1 1 0;font-size:15px}}
+</style>
+<section id="journal">
+  <div class="w">
+    <div class="top">
+      <div><h2>Winter is for reading</h2><p class="lead">I write a short review for each book I finish. Pull one off the shelf, or <a href="#library">step into the reading room</a>.</p></div>
+      <div class="now cap"><p>On my nightstand now</p><h3 id="nt1"></h3><p id="nt2"></p></div>
+    </div>
+    <div id="shelf"></div>
+  </div>
+  <div class="board"></div>
+</section>
+
+<style>
+#path{background:var(--exp);color:#fff;padding:80px 0 120px}
+#path .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;margin-top:40px}
+#path article{padding-bottom:26px}
+#path h3{font-weight:800;font-size:25px}
+#path article p:nth-of-type(1){font-weight:700;margin:4px 0 8px}
+.paper{background:#fff;color:var(--ink);border-radius:4px;padding:30px;align-self:start}
+.paper em{font-style:normal;font-weight:600}
+.paper p+p{margin-top:12px}
+#path dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:50px 0 0;border-top:2px solid #ffffff66;padding-top:30px}
+dt{font:800 21px Gabarito,sans-serif;margin-bottom:6px}dd{margin:0}
+@media(max-width:760px){#path .g,#path dl{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section id="path">
+  <div class="w">
+    <h2>Invoices, systems, one abstract</h2>
+    <p style="margin-top:26px"><a class="btn cap" id="cv" href="/cv" style="background:#fff;color:var(--ink)">Download my CV</a></p>
+    <div class="g">
+      <div>
+        <article><h3>Accounting &amp; Business Operations Intern</h3><p>Yeditepe Taahhüt San. Tic. A.Ş., July to August 2026</p><p>Processed 100+ invoices and 50+ bank transactions in ERP-supported invoice-to-payment workflows, supported 5+ account reconciliations, and organized 100+ business and accounting records.</p></article>
+        <article><h3>Information Technology Intern</h3><p>Happy Center, July to August 2025</p><p>Built a web app with C#, .NET Core and JavaScript, backed by SQL Server databases I designed and queried, and resolved 10+ bugs through iterative testing.</p></article>
+        <article><h3>Honor Graduate in MIS</h3><p>Marmara University, GPA 3.23/4.00</p><p>With an Erasmus+ exchange at the University of Bamberg.</p></article>
+      </div>
+      <div class="paper cap"><h3>My first published abstract</h3><p>Pakyıldız, B., &amp; Emre, İ. E. (2026). 20th Istanbul Informatics Congress, pp. 56 to 57.</p><p><em lang="tr">Tüketicilerin Yapay Zekâ Tarafından Üretilen İçeriğe Yönelik Algılanan Kalite Değerlendirmeleri ve Davranışsal Niyeti: E-Ticarette Bireysel Düzeydeki Etkenler</em></p><p>I presented it on 5 November 2026. It is built on my graduation research with a survey of 233 consumers.</p><p><a href="https://www.istanbulbilisimkongresi.org.tr/2026/wp-content/uploads/sites/18/2026/12/IBK2026_Bildiri_Ozetleri_Kitabi.pdf" target="_blank" rel="noopener">Open the abstract book (PDF)</a></p></div>
+    </div>
+    <dl>
+      <div><dt>ERP and processes</dt><dd>SAP module fundamentals, SAP BTP fundamentals, ERP-supported processes, process analysis, system testing, A/B experiment design</dd></div>
+      <div><dt>Data, analytics and AI</dt><dd>SQL Server, Power BI, SPSS, advanced Excel, RFM feature engineering, K-Means clustering, model evaluation, Azure OpenAI Services, generative AI concepts</dd></div>
+      <div><dt>Code and languages</dt><dd>Python, R, C#, .NET Core, JavaScript, HTML and CSS, Git. Turkish (native), English (C1)</dd></div>
+    </dl>
+  </div>
+  <svg class="drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q240 50 480 24T900 28T1200 12V70H0Z" fill="#fff"/><path d="M0 40Q240 66 480 42T900 46T1200 32V70H0Z" style="fill:var(--wish)"/></svg>
+</section>
+
+<style>
+#wishes{background:var(--wish);color:var(--wink);padding:80px 0 130px}
+#wishes .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:60px;margin-top:46px}
+#mine{list-style:none;margin:0;padding:0;font:800 clamp(24px,2.7vw,38px)/1.08 Gabarito,sans-serif}
+#mine li{text-wrap:balance;padding:13px 0;border-top:3px solid currentColor}
+#wishes form{align-self:start;display:grid;gap:10px;margin-top:16px}
+#wishes label{font-weight:700}
+#wishes input{width:100%;min-height:50px;border:3px solid var(--wink);border-radius:12px;background:#fff;color:#2a0b18;font:600 17px Figtree,sans-serif;padding:0 14px}
+#wishes .btn{justify-self:start;margin-top:4px}
+#line{position:relative;display:flex;flex-wrap:wrap;gap:26px 18px;margin-top:64px;padding-top:26px;min-height:120px}
+#line::before{content:"";position:absolute;left:0;right:0;top:0;border-top:3px solid currentColor}
+.tag{position:relative;background:#fff;color:#43091f;border-radius:6px;padding:26px 18px 14px;max-width:270px;font-weight:600;transform-origin:50% -20px;overflow-wrap:anywhere;animation:sway 5s ease-in-out infinite alternate}
+.tag::before{content:"";position:absolute;left:50%;top:-26px;height:36px;border-left:3px solid var(--wink)}
+.tag::after{content:"";position:absolute;left:calc(50% - 5px);top:7px;width:13px;height:13px;border-radius:50%;background:var(--btn)}
+.tag small{display:block;font-size:14px;font-weight:400;margin-top:4px}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@media(max-width:760px){#wishes .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="wishes">
+  <div class="w">
+    <h2>Dear 2027,</h2>
+    <p class="lead">Health, happiness, peace and success go without saying. In no particular order, I would also like to:</p>
+    <div class="g">
+      <ol id="mine"></ol>
+      <form id="wf" autocomplete="off">
+        <h3 style="font-weight:900;font-size:34px">What are you wishing for?</h3>
+        <p>Write it on a tag and hang it below mine.</p>
+        <label for="wt">Your wish</label><input id="wt" maxlength="90" required>
+        <label for="wn">First name, if you like</label><input id="wn" maxlength="24">
+        <input id="wx" name="site" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+        <button class="btn cap" type="submit">Hang my wish</button>
+        <p id="wm" role="status"></p>
+      </form>
+    </div>
+    <div id="line"></div>
+  </div>
+  <svg class="drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q180 4 380 30T800 20T1200 26V70H0Z" fill="#fff"/><path d="M0 48Q180 22 380 48T800 38T1200 44V70H0Z" style="fill:var(--foot)"/></svg>
+</section>
+
+<style>
+#contact{background:var(--foot);color:#fff;padding:80px 0 0}
+#contact{overflow:hidden}
+#year{font:900 46vw/.7 Gabarito,sans-serif;letter-spacing:-.06em;color:var(--light);margin:70px 0 -6vw -.05em;white-space:nowrap;text-align:center}
+#contact .btn{background:var(--light);color:var(--foot)}
+#contact :focus-visible,#path :focus-visible{outline-color:var(--light)}
+.links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-weight:600}
+.links a{padding:8px 0}
+.play{margin-top:30px;opacity:.88}
+#bday{display:flex;align-items:center;gap:12px;margin-top:14px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;opacity:.95}
+#bday svg{width:34px;height:40px;flex:none}
+#bday.out .fl{opacity:0}
+#ctl{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:10px;align-items:center}
+#cat{width:66px;height:66px;border-radius:50%;border:0;padding:0;background:#fff;box-shadow:0 0 0 3px var(--btn);cursor:pointer}
+#cat svg{width:100%;display:block}
+#say{position:fixed;right:16px;bottom:94px;z-index:40;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 0 0 3px var(--btn);width:min(370px,100vw - 32px);padding:16px 18px}
+#say b{font:800 21px Gabarito,sans-serif}#say .x{float:right;min-width:44px;min-height:44px;margin:-10px -12px 0 0;border:0;background:none;font:700 15px Figtree,sans-serif;color:inherit;cursor:pointer;text-decoration:underline}
+#clog{max-height:min(330px,46vh);overflow-y:auto;display:grid;gap:8px;margin:10px 0;font-size:16px;line-height:1.45}
+#clog p{padding:9px 13px;border-radius:14px;background:var(--jour);white-space:pre-line;overflow-wrap:anywhere;justify-self:start;max-width:92%}
+#clog p.me{background:var(--btn2);color:#fff;justify-self:end}
+#cf{display:flex;gap:8px}#cf input{flex:1;min-height:46px;border:2px solid var(--btn2);border-radius:12px;font:16px Figtree,sans-serif;padding:0 12px;color:var(--ink)}#cf .btn{min-height:46px;padding:0 16px}
+#nudge .btn{margin-top:10px;margin-right:8px;min-height:44px}
+</style>
+<section id="contact">
+  <div class="w">
+    <h2 id="bye">See you in</h2>
+    <p class="lead">Open to conversations around SAP and ERP processes, opportunities, book recs, or just a friendly note.</p>
+    <div class="go"><a class="btn cap" href="mailto:pakyildiz.bukre@gmail.com">pakyildiz.bukre@gmail.com</a></div>
+    <div class="links"><a href="https://linkedin.com/in/bukrepakyildiz" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/BukrePakyildiz" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/bukrepp/" target="_blank" rel="noopener">Instagram</a></div>
+    <p class="play">Need a little break? I build tiny browser games just for fun: <a href="https://bileoyun.pythonanywhere.com" target="_blank" rel="noopener">play one</a>.</p>
+    <button id="bday" type="button"><svg viewBox="0 0 34 40" aria-hidden="true"><path class="fl" d="M17 1q6 7 0 11q-6-4 0-11z" fill="#ffc52e"/><path d="M15.500 13h3v9h-3z" fill="#fff"/><path d="M4 22h26v16H4z" fill="#ff8fab"/><path d="M4 22h26v6q-3 4-6.500 0t-6.500 0t-6.500 0t-6.500 0z" fill="#fff"/></svg><span id="btxt">3 February is my birthday. You may blow out the candle early.</span></button>
+  </div>
+  <div id="year" aria-hidden="true">2027</div>
+</section>
+
+</main>
+
+<style>
+[hidden]{display:none!important}
+#library{background:var(--jour);color:var(--ink)}
+#room{padding:78px 0 0}
+#room .w{position:relative}
+#library h1{font-size:clamp(58px,15.4vw,250px);color:var(--btn2)}
+#library .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:40px;align-items:end;margin-top:26px}
+#library .intro p{font-size:20px;max-width:46ch}
+#pane{position:relative;margin-top:calc(-1*clamp(0px,5vw,80px))}
+#pane svg{display:block;width:100%;height:auto}
+#wsnow{position:absolute;left:4.4%;top:4.6%;width:91.2%;height:71%;pointer-events:none}
+#case{background:var(--foot);color:#fff;margin-top:-2px;padding:30px 0 0;position:relative}
+.sh{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.sh h2{font-size:clamp(38px,5.4vw,84px)}
+.sh button{min-height:44px;background:none;border:0;color:var(--light);font:700 17px Figtree,sans-serif;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:0}
+.row{display:flex;align-items:flex-end;gap:6px;min-height:430px}
+.row .sp{flex:0 1 128px}
+.row .sp:last-of-type{margin-left:46px;transform-origin:0 100%;rotate:-6.5deg}
+.plank{height:24px;background:#74386a;border-bottom:10px solid #4a1540}
+.goal{display:flex;gap:clamp(2px,.45vw,7px);align-items:flex-end;height:210px;margin-top:8px}
+.goal i{flex:1;border:2px dashed #b57aa9;border-bottom:0;border-radius:4px 4px 0 0}
+.goal .sp{flex:1 1 0;padding:10px 0;font-size:clamp(0px,1.25vw,17px);border-radius:4px 4px 0 0;overflow:hidden}
+.goal .sp .em{width:24px}
+@media(max-width:760px){.goal .sp span,.goal .sp .em{display:none}}
+#case .w+.plank+.w{padding-top:44px}
+#case p{color:#f3d3de}
+dialog{border:0;padding:0;background:none;width:min(1120px,100vw - 28px);max-width:none;max-height:none;margin:auto;overflow:visible;color:var(--ink)}
+dialog::backdrop{background:#1a0416d9}
+#open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);perspective:2200px;height:min(720px,100dvh - 60px)}
+#open>div{overflow-y:auto;padding:clamp(22px,3.4vw,46px)}
+.lp{border-radius:14px 0 0 14px;transform-origin:100% 50%;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-shadow:inset -22px 0 26px -18px #0006}
+.lp h2{font-size:clamp(38px,5.2vw,78px);letter-spacing:-.035em}
+.lp .em{width:min(58%,230px);height:auto}
+#open>.rp{padding-top:78px}
+.rp{background:#fff;border-radius:0 14px 14px 0;box-shadow:inset 22px 0 26px -20px #0004;font-size:18px;line-height:1.62}
+.rp p+p{margin-top:1em}
+dialog[open] .lp{animation:cover .75s cubic-bezier(.3,.7,.2,1)}
+@keyframes cover{from{transform:rotateY(178deg)}to{transform:rotateY(0)}}
+#shut{position:absolute;right:12px;top:12px;min-height:44px;background:var(--btn);color:#fff;z-index:2}
+#films{background:var(--foot);color:#fff;padding:120px 0 90px}
+#films h2{font-size:clamp(52px,13vw,210px)}
+#stage{position:relative;margin-top:40px;background:#fff3f6;color:var(--ink);height:min(660px,80vh);border:14px solid var(--light);border-radius:12px;overflow:hidden}
+#scr,#scr .bg{position:absolute;inset:0;width:100%;height:100%}
+#scr{display:grid;grid-template-columns:58% 42%;color:#fff;background:#fffaf5}
+#scr .bg{width:58%;animation:sc .9s 1.7s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes sc{from{width:100%}}
+#scr .ti{position:relative;padding:clamp(24px,3.2vw,46px) 20px 0 clamp(44px,5vw,84px)}
+#scr h3{font-weight:900;font-size:clamp(38px,5.6vw,92px);line-height:.86;letter-spacing:-.04em}
+#scr .ti p{font-weight:600;margin-top:14px}
+#scr .pop{display:flex;gap:5px;margin-top:12px}#scr .pop svg{width:26px;height:32px}
+#scr .rv{position:relative;overflow-y:auto;padding:clamp(24px,3.4vw,54px) clamp(50px,5.4vw,90px) 30px clamp(24px,3vw,48px);background:#fffaf5;color:#2b1020;font-size:clamp(17px,1.45vw,21px);line-height:1.6;animation:rv .9s 1.7s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes rv{from{transform:translateX(100%)}}
+#scr .rv p+p{margin-top:12px}
+#lead{position:absolute;inset:0;background:#ecdfd8;color:#2b1020;display:grid;place-items:center;font:900 clamp(120px,22vw,300px)/1 Gabarito,sans-serif}
+#lead::before{content:"";position:absolute;width:min(62vh,74%);aspect-ratio:1;border-radius:50%;border:6px solid #2b1020;background:conic-gradient(#2b102030 var(--a,40%),#0000 0)}
+#lead span{position:relative}
+.dr{animation:dr 14s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(46px)}}
+.up{animation:up 9s ease-out backwards}@keyframes up{from{transform:translateY(120px)}}
+.rn{animation:rn .7s linear infinite}@keyframes rn{to{transform:translate(-14px,60px)}}
+.fl2{animation:fl2 5s ease-in-out infinite alternate}@keyframes fl2{to{transform:translateY(-22px) rotate(4deg)}}
+.cur{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#8c0a20 0 14px,#c4122f 14px 40px,#a30e27 40px 58px);transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
+.cur.l{left:0}.cur.r{right:0}
+#stage.on .l{transform:translateX(-95%)}#stage.on .r{transform:translateX(95%)}
+#tix{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}
+.tick{font:800 23px/1.1 Gabarito,sans-serif;text-align:left;border:0;cursor:pointer;color:var(--ink);background:radial-gradient(circle at 0 50%,#0000 12px,var(--light) 13px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 12px,var(--light) 13px) right/51% 100% no-repeat;padding:20px 34px;min-width:230px;transition:transform .2s}
+.tick small{display:block;font:600 15px Figtree,sans-serif;margin-top:4px}
+.tick:hover{transform:rotate(-2deg) scale(1.03)}
+#library :focus-visible{outline-color:var(--btn)}#case :focus-visible,#films :focus-visible{outline-color:#fff}
+@media(max-width:760px){#library .intro{grid-template-columns:minmax(0,1fr)}#pane{margin-top:0}.row .sp:last-of-type{margin-left:14px;rotate:-3deg}.row{gap:4px}#stage{height:auto}#scr{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:350px auto;height:auto;min-height:540px}#scr .bg{width:100%;height:350px;animation:none}#scr .ti{padding:22px 24px 0 28px}#scr .rv{padding:24px 28px 30px;animation:none}#open{display:block;overflow-y:auto;height:calc(100dvh - 40px);border-radius:14px}#open>div{overflow:visible}.lp{border-radius:14px 14px 0 0;gap:14px;box-shadow:none;padding-top:66px!important}.lp .em{width:96px}.rp{border-radius:0 0 14px 14px;box-shadow:none}#open>.rp{padding-top:26px}dialog[open] .lp{animation:none}}
+</style>
+<main id="library" hidden>
+  <section id="room"><div class="w">
+    <h1><span>Books</span> <span>&amp; films</span></h1>
+    <div class="intro">
+      <p>Come in, it's warm. Every spine opens into a short review, and the cinema is through the back.</p>
+      <div id="pane"><svg viewBox="0 0 600 400" role="img" aria-label="A window with snow falling over Istanbul, and Kuzey the cat looking back from the sill">
+        <defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14233f"/><stop offset=".7" stop-color="#5a4a7c"/><stop offset="1" stop-color="#e58a90"/></linearGradient></defs>
+        <rect x="14" y="8" width="572" height="312" rx="8" fill="var(--btn2)"/><rect x="28" y="20" width="544" height="284" fill="url(#nt)"/>
+        <circle cx="470" cy="76" r="24" fill="#fff3cf"/>
+        <path d="M28 262h70v-14h26v-20h14v-92l3-14 3 14v92h16q4-34 44-40v-10h4v10q40 6 44 40h16v-92l3-14 3 14v92h14v20h26v14h60v-26h30v18h34v-34h28v30h36v-20h26v32h40v38H28z" fill="#1e1836"/>
+        <g fill="#ffcf6b"><path d="M178 240h7v11h-7zM202 240h7v11h-7zM226 240h7v11h-7zM350 246h6v8h-6zM398 240h6v8h-6zM410 252h6v8h-6zM452 250h6v8h-6zM484 246h6v8h-6z"/></g>
+        <rect x="28" y="276" width="544" height="28" fill="#27416b"/>
+      </svg><canvas id="wsnow" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 600 400" aria-hidden="true" style="position:absolute;inset:0"><path d="M296 20h8v284h-8zM28 150h544v8H28z" fill="var(--btn2)"/><path d="M28 304q60-18 130-8t138 0v8zM304 304q70-16 140-6t128-4v10z" fill="#fff"/><rect y="318" width="600" height="26" rx="4" fill="var(--btn2)"/>
+        <use href="#kback" x="302" y="122" width="226" height="206"/></svg></div>
+    </div>
+  </div></section>
+  <section id="case">
+    <div class="w"><div class="sh"><h2>Finished in 2026</h2><button id="again" type="button">Drop the books again</button></div><div class="row" id="row"></div></div>
+    <div class="plank"></div>
+    <div class="w"><div class="sh"><h2 id="gh">0 of 30</h2><p>My 2027 shelf. Read or listened to, both count.</p></div><div class="goal" id="goal"></div></div>
+    <div class="plank"></div>
+  </section>
+  <section id="films"><div class="w">
+    <h2>Now showing</h2>
+    <div id="stage"><div id="scr" aria-live="polite"></div><div class="cur l"></div><div class="cur r"></div></div>
+    <div id="tix"></div>
+  </div></section>
+</main>
+<style>
+.page{padding:84px 0 110px;min-height:80vh}
+.page h1{font-size:clamp(50px,13.4vw,215px)}
+#work{background:var(--proj);color:#fff}#certs{background:var(--jour);color:var(--ink)}
+#work :focus-visible{outline-color:var(--light)}
+.li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 50px;padding:28px 0;border-top:2px solid #ffffff4d;text-decoration:none;align-items:start}
+.li h2{font-size:clamp(27px,3.5vw,54px);line-height:1;letter-spacing:-.02em}
+.li b{display:block;margin-bottom:4px;color:var(--light)}
+a.li:hover h2{color:var(--light)}
+.yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px 40px;padding:28px 0;border-top:3px solid var(--ink)}
+.yr h2{font-size:clamp(40px,6vw,96px)}
+.yr h3{font-weight:800;font-size:clamp(21px,2.1vw,30px)}
+.yr div div+div{margin-top:18px}
+@media(max-width:760px){.li,.yr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="work" hidden><section class="page"><div class="w"><h1>Projects</h1><p class="lead" style="margin-bottom:46px">Business processes first, code when it helps. Each one opens on GitHub.</p><div id="pl"></div></div></section></main>
+<main id="certs" hidden><section class="page"><div class="w"><h1>Certificates</h1><p class="lead" style="margin-bottom:46px">Courses, hackathons and workshops, including earlier ones beyond my one-page CV.</p><div id="cl"></div></div></section></main>
+<dialog id="dlg" aria-labelledby="bt"><button class="btn" id="shut" type="button">Close the book</button><div id="open"></div></dialog>
+
+<div id="say" hidden><button class="x" id="sx" type="button">Close</button><b>Kuzey</b>
+<div id="chat"><div id="clog" role="log" aria-live="polite"></div><form id="cf"><input id="ci" type="text" maxlength="500" autocomplete="off" aria-label="Ask Kuzey" placeholder="Ask about projects or books"><button class="btn" type="submit">Ask</button></form></div>
+<div id="nudge" hidden><p>Need a little break? Just for fun, Bükre builds tiny browser games: a memory game, a guessing game and a race to play with friends.</p><a class="btn" id="play" href="https://bileoyun.pythonanywhere.com" target="_blank" rel="noopener">Play a game</a><button class="btn b" id="later" type="button">Maybe later</button></div></div>
+<div id="ctl"><button id="cat" type="button" aria-label="Chat with Kuzey"><svg viewBox="0 0 100 108" aria-hidden="true"><use href="#kh" x="8" y="20" width="84" height="77"/><use href="#hat" x="11" y="4" width="76" height="46"/></svg></button></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<script>window.SITE={% endraw %}{{ data|tojson }}{% raw %}</script>
+<script>
+{
+const $=s=>document.querySelector(s),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=window.SITE,posts=S.books;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+/* drawn emblem per book, 64x64; c = main ink, a = accent */
+const art={hat:'<path d="M10 40q22-12 44 0-4 9-22 9t-22-9z" fill="A"/><path d="M20 38q0-22 12-22t12 22q-12-5-24 0z" fill="C"/><path d="M20 34q12-5 24 0v5q-12-5-24 0z" fill="A"/><path d="M42 38l8 16 4-3-7-14z" fill="C"/>',
+tea:'<path d="M22 14h20q-6 10-3 17 5 9 1 21H24q-4-12 1-21 3-7-3-17z" fill="C"/><path d="M25 33h14q3 8 0 16H25q-3-8 0-16z" fill="A"/><path d="M12 53h40q-3 6-20 6t-20-6z" fill="C"/><path d="M29 10q-4-4 0-8M36 10q-4-4 0-8" stroke="C" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+river:'<circle cx="32" cy="21" r="12" fill="A"/><path d="M4 38q7-7 14 0t14 0 14 0 14 0M4 47q7-7 14 0t14 0 14 0 14 0M4 56q7-7 14 0t14 0 14 0 14 0" stroke="C" stroke-width="4" fill="none" stroke-linecap="round"/>',
+factory:'<path d="M8 56V34l14 9V34l14 9V16h9v18l11 9v13z" fill="C"/><path d="M14 48h7v8h-7zM27 48h7v8h-7zM40 48h7v8h-7z" fill="A"/><path d="M6 16q5-6 9 0 4-6 9 0M20 7q4-5 7 0 3-5 7 0" stroke="C" stroke-width="3" fill="none" stroke-linecap="round"/>',
+house:'<path d="M8 34L32 12l24 22-4 4-20-18-20 18z" fill="A"/><path d="M14 36l18-16 18 16v20H14z" fill="C"/><path d="M27 42h10v14H27z" fill="A"/><circle cx="34.500" cy="49" r="1.300" fill="C"/>',
+cup:'<path d="M12 26h34v14q0 14-17 14T12 40z" fill="C"/><path d="M46 30q12-1 10 8-2 8-12 7" stroke="C" stroke-width="4" fill="none"/><path d="M22 20q-5-6 0-12M33 20q-5-6 0-12" stroke="A" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M8 57h42" stroke="A" stroke-width="4" stroke-linecap="round"/>',
+moon:'<path d="M44 8a26 26 0 1 0 12 38A22 22 0 0 1 44 8z" fill="A"/><path d="M42 20l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="C"/>',
+heart:'<path d="M32 56C2 36 12 8 32 20c20-12 30 16 0 36z" fill="A"/><path d="M20 24q-5 5-2 12" stroke="C" stroke-width="4" fill="none" stroke-linecap="round"/>',
+flower:'<path d="M30 34h4v24h-4z" fill="C"/><path d="M34 50q12-2 14-12-12 0-14 12z" fill="C"/><g fill="A"><circle cx="32" cy="11" r="8"/><circle cx="42" cy="19" r="8"/><circle cx="38" cy="31" r="8"/><circle cx="26" cy="31" r="8"/><circle cx="22" cy="19" r="8"/></g><circle cx="32" cy="22" r="6" fill="C"/>',
+key:'<circle cx="20" cy="32" r="13" fill="A"/><path d="M30 28h28v8h-5v8h-7v-8H30z" fill="C"/><path d="M15 32a5 5 0 1 0 10 0 5 5 0 1 0-10 0" fill="C"/>',
+boat:'<path d="M8 42h48l-8 13H16z" fill="C"/><path d="M34 6v32h20z" fill="A"/><path d="M30 14v24H14z" fill="C"/>',
+bird:'<path d="M8 28q14-14 28-2 4-10 14-8l8 4-9 4q0 22-22 24Q10 50 8 28z" fill="C"/><path d="M16 30q12-2 18 10-14 6-18-10z" fill="A"/><path d="M26 50v8M34 49v9" stroke="A" stroke-width="3.5" stroke-linecap="round"/>',
+star:'<path d="M32 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 25l20-2z" fill="A"/><circle cx="32" cy="34" r="7" fill="C"/>',
+eye:'<path d="M4 32q28-34 56 0-28 34-56 0z" fill="C"/><circle cx="32" cy="32" r="11" fill="A"/><circle cx="32" cy="32" r="5" fill="C"/>'};
+const look={6:[356,'#1d7a57','#fff','#ffa9bd'],5:[384,'#ffa9bd','#3b0f33','#c4122f'],4:[306,'#c4122f','#fff','#ffc2cf'],3:[336,'#6d2560','#fff','#ffa9bd'],2:[362,'#ffe6ec','#3b0f33','#c4122f'],1:[398,'#e2526f','#fff','#3b0f33']};
+const cols=[['#1c4f8f','#fff','#ffd9e2'],['#1d7a57','#fff','#ffa9bd'],['#e2526f','#fff','#3b0f33'],['#ffe6ec','#3b0f33','#c4122f'],['#c4122f','#fff','#ffc2cf'],['#ffa9bd','#3b0f33','#c4122f'],['#6d2560','#fff','#ffa9bd']];
+const books=posts.map(p=>{const c=cols[((p.id-7)%7+7)%7],l=look[p.id]||[312+p.id*47%84,...c];return{...p,h:l[0],bg:l[1],c:l[2],a:l[3]}}),yearOf=b=>+(/(20\d\d)/.exec(b.date)||[0,2026])[1];
+const emblem=(b,w)=>`<svg class="em" viewBox="0 0 64 64" width="${w}" height="${w}" aria-hidden="true">${(art[b.emblem]||art.star).replaceAll('"C"',`"${b.c}"`).replaceAll('"A"',`"${b.a}"`)}</svg>`;
+const spine=(b,cap)=>`<a class="sp${cap?' cap':''}" href="#book-${b.id}" style="height:${b.h}px;background:${b.bg};color:${b.c}">${b.fav?'<svg class="hrt" viewBox="0 0 24 22" role="img" aria-label="A favourite"><path d="M12 21C-6 9 4-3 12 5c8-8 18 4 0 16z" fill="'+b.a+'"/></svg>':''}${emblem(b,46)}<span>${esc(b.title)}</span></a>`;
+
+$('#shelf').innerHTML=books.slice(0,6).map(b=>spine(b,1)).join('')+`<svg viewBox="0 0 250 160" role="img" aria-label="Kuzey the cat in a Santa hat"><use href="#kloaf"/></svg>`;
+let win='';for(const[x,y]of[[336,300],[346,312],[363,290],[374,304],[392,304],[418,294],[430,306],[452,308],[480,302],[70,308],[97,298],[104,314],[123,308],[220,298],[228,314],[246,308],[276,300]])win+=`<path d="M${x} ${y}h5v7h-5z"/>`;$('#win').innerHTML=win;
+
+$('#pl').innerHTML=S.projects.map(p=>`<a class="li" href="${esc(p.link)}" target="_blank" rel="noopener"><h2>${esc(p.title)}</h2><p><b>${esc(p.category)}</b>${esc(p.description)}</p></a>`).join('');
+$('#cl').innerHTML=[["2026", [["Positioning SAP Business Technology Platform", "SAP Learning, intermediate"], ["Exploring SAP Business Technology Platform", "SAP Learning, beginner"]]], ["2025", [["Prompt Engineering for ChatGPT", "Coursera"]]], ["2024", [["Women in AI Hackathon in partnership with Microsoft", "Coderspace, Microsoft Azure and Copilot"]]], ["2023", [["Women in Tech: Inspiring Career Stories", "Coderspace"], ["Programming 101", "Workintech, HTML and basic web development"], ["Youth Entrepreneurship Program", "28DIGITAL GLOBAL, sustainable agriculture and food industry"], ["Digital Career Camp Engineering", "the engineers"]]], ["Earlier", [["Summer Immersion Program", "Ibn Haldun University, 2019"], ["Academic English and Presentation Skills", "Medipol University, 2018"]]]].map(y=>`<div class="yr"><h2>${y[0]}</h2><div>${y[1].map(c=>`<div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</div></div>`).join('');
+
+{const c=S.reading;$('#nt1').textContent=c.title;$('#nt2').textContent=[c.author,c.note].filter(Boolean).join('. ');if(!c.title)$('.now').hidden=true}
+
+/* light string */
+const wire=()=>{const w=innerWidth,n=Math.ceil(w/170),s=w/n,c=['#ffd45e','#ff5470','#fff','#7fd8ff'];let p='M0 2',b='';for(let i=0;i<n;i++){p+=`Q${(i+.5)*s} 44 ${(i+1)*s} 2`;for(const t of[.2,.5,.8]){const x=(i+t)*s,y=2+84*t*(1-t),k=(i*3+t*10|0)%4;b+=`<g class="bulb" style="animation-delay:-${(i*7+t*13)%5}s"><circle cx="${x}" cy="${y+13}" r="13" fill="${c[k]}" opacity=".35"/><ellipse cx="${x}" cy="${y+12}" rx="6" ry="8.5" fill="${c[k]}"/></g><rect x="${x-3}" y="${y-1}" width="6" height="6" style="fill:var(--foot)"/>`}}$('#wire').innerHTML=`<svg width="${w}" height="54"><path d="${p}" fill="none" style="stroke:var(--foot)" stroke-width="3"/>${b}</svg>`};wire();
+
+/* Bükre's own wishes: edit here */
+$('#mine').innerHTML=S.mywishes.map(t=>`<li>${esc(t)}</li>`).join('');
+
+/* dates, Istanbul time */
+let fake=0;const ny=new Date('2027-01-01T00:00:00+03:00'),bd=new Date('2027-02-03T00:00:00+03:00'),day=864e5;
+const tick=()=>{const now=fake||Date.now(),d=ny-now,b=now>=+bd&&now<+bd+day,z=n=>String(n).padStart(2,'0'),s=d/1e3|0;
+  $('#count').textContent=d>0?`2027 in ${s/86400|0}d ${z((s/3600|0)%24)}h ${z((s/60|0)%60)}m ${z(s%60)}s`:b?"It's my birthday today!":now<+ny+7*day?'Happy new year!':'Hello from 2027';
+  $('#bye').textContent=d>0?'See you in':'Hello,';
+  $('#bday').hidden=now>=+bd+day;$('#btxt').textContent=b?"It's my birthday today. Go on, blow out the candle.":'3 February is my birthday. You may blow out the candle early.'};
+tick();setInterval(tick,1000);
+
+/* visitors' wishes: shown once approved in the admin panel */
+let ws=S.wishes;
+const hang=()=>{$('#line').replaceChildren(...(ws.length?ws:[{t:'This tag is empty. Yours could be the first.'}]).map((w,i)=>{const e=document.createElement('div');e.className='tag';e.style.animationDelay=-i*1.3+'s';e.textContent=w.t;if(w.n){const m=document.createElement('small');m.textContent=w.n;e.append(m)}return e}))};hang();
+$('#wf').onsubmit=async e=>{e.preventDefault();const t=$('#wt').value.trim(),n=$('#wn').value.trim();if(!t)return;const b=e.target.querySelector('.btn');b.disabled=true;
+  try{const q=await fetch('/api/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t,n,site:$('#wx').value})});if(!q.ok)throw 0;ws=[{t,n},...ws];hang();$('#wf').reset();$('#wm').textContent='Thank you. Only you can see it for now: everyone will once Bükre has read it.'}
+  catch{$('#wm').textContent="Your wish didn't go through. Please try again in a little while."}b.disabled=false};
+
+/* snow piles on every .cap */
+const piles=[...document.querySelectorAll('.cap')].map(el=>{const c=document.createElement('canvas');c.className='sn';el.append(c);return{el,c}});
+const size=()=>{for(const p of piles){const w=p.el.offsetWidth+8,d=Math.min(devicePixelRatio||1,2),n=Math.max(8,w/6|0);p.w=w;p.c.width=w*d;p.c.height=30*d;p.x=p.c.getContext('2d');p.x.scale(d,d);const a=R()*6;p.h=Array.from({length:n+1},(_,i)=>{const e=Math.min(1,i/2.5,(n-i)/2.5);return e*(5+2.5*Math.sin(i*.45+a)+1.5*Math.sin(i*1.1))});paint(p)}};
+const paint=p=>{const x=p.x,n=p.h.length-1,s=p.w/n;x.clearRect(0,0,p.w,30);x.beginPath();x.moveTo(0,25);for(let i=0;i<n;i++){const a=22-p.h[i],b=22-p.h[i+1];x.quadraticCurveTo(i*s,a,(i+.5)*s,(a+b)/2)}x.lineTo(p.w,25);for(let i=n;i>0;i--){const u=p.h[i]>1?1:0;x.quadraticCurveTo((i-.5)*s,22+u*(4+3*Math.sin(i*1.7)),(i-1)*s,23)}x.fillStyle='#fff';x.fill();p.dirty=0};
+size();
+addEventListener('pointermove',e=>{for(const p of piles){if(!p.r)continue;const dx=e.clientX-p.r.left,dy=e.clientY-p.r.top;if(dy<-26||dy>16||dx<-10||dx>p.r.width+10)continue;const n=p.h.length-1,k=Math.round((dx+4)/p.w*n);for(let i=k-3;i<=k+3;i++)if(p.h[i]>.5){if(R()<.4)puff(e.clientX+(i-k)*6,e.clientY);p.h[i]*=.25}p.dirty=1}},{passive:true});
+
+/* sky */
+const sky=$('#sky'),g=sky.getContext('2d');let W,H,fl=[],dust=[],storm=0,on=!calm,indoor=false;
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;sky.width=W*d;sky.height=H*d;g.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.min(130,W/9|0)},()=>born(1))};
+const born=a=>{const z=R();return{x:R()*W,y:a?R()*H:-10,r:1.4+z*3.2,v:26+z*52,p:R()*6.3}};
+const puff=(x,y)=>{if(dust.length<120)dust.push({x,y,u:(R()-.5)*130,v:-R()*110,t:.7})};
+fit();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;wire();size();gfit()}fit()});
+
+/* inside the globe */
+const gc=$('#gs'),q=gc.getContext('2d');let G,gp;
+const gfit=()=>{const d=Math.min(devicePixelRatio||1,2);G=gc.clientWidth;gc.width=gc.height=G*d;q.setTransform(d,0,0,d,0,0)};gfit();
+gp=Array.from({length:170},()=>{const a=R()*6.3,r=Math.sqrt(R())*.47;return{x:.5+r*Math.cos(a),y:.5+r*Math.sin(a),u:0,v:0,r:.0028+R()*.005,p:R()*6.3}});
+const shake=(ux,uy)=>{storm=1;for(const f of gp){f.u=ux+(R()-.5)*2.4;f.v=uy-R()*1.9}if(!calm)$('#globe').animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:650,easing:'ease-out'})};
+$('#shake').onclick=()=>shake(0,-.4);
+let drag=null;const gl=$('#globe');
+gl.addEventListener('pointerdown',e=>{if(e.target.id!=='shake')drag={x:e.clientX,m:0}});
+addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.x=e.clientX;drag.m+=Math.abs(d);if(!calm)gl.style.transform=`translateX(${Math.max(-26,Math.min(26,d*2))}px) rotate(${Math.max(-9,Math.min(9,d*.7))}deg)`;for(const f of gp){f.u+=d*.012*(.5+R());f.v-=Math.abs(d)*.012*R()}});
+const drop=()=>{if(!drag)return;gl.style.transform='';if(drag.m>120)storm=1;else if(drag.m<6)shake(0,-.4);drag=null};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+
+const step=(t,dt)=>{
+  storm=Math.max(0,storm-dt/5);const wind=14*Math.sin(t/4)+storm*170;
+  for(const p of piles){const r=p.el.getBoundingClientRect();p.r=r.bottom>0&&r.top<H&&r.width?r:null}
+  g.clearRect(0,0,W,H);
+  if(indoor)winSnow(t,dt);
+  if(on&&!indoor){g.fillStyle='#fff';g.strokeStyle='#d794a8';g.lineWidth=.6;
+    for(const f of fl){const py=f.y;f.y+=f.v*(1+storm*2.4)*dt;f.x+=(wind*(f.r/4)+Math.sin(t+f.p)*12)*dt;
+      if(f.x>W+10)f.x=-8;if(f.x<-10)f.x=W+8;let hit=f.y>H+8;
+      if(!hit&&f.r>2)for(const p of piles)if(p.r&&py<=p.r.top&&f.y>=p.r.top-3&&f.x>p.r.left&&f.x<p.r.right){const n=p.h.length-1,i=Math.round((f.x-p.r.left+4)/p.w*n);for(let k=-2;k<=2;k++){const j=i+k;if(j>0&&j<n)p.h[j]=Math.min(17*Math.min(1,j/3,(n-j)/3),p.h[j]+(1.5-Math.abs(k)*.5))}p.dirty=1;hit=1;break}
+      if(hit){Object.assign(f,born(0));continue}
+      g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();g.stroke()}}
+  dust=dust.filter(d=>(d.t-=dt)>0);g.fillStyle='#fff';for(const d of dust){d.v+=420*dt;d.x+=d.u*dt;d.y+=d.v*dt;g.beginPath();g.arc(d.x,d.y,2.4,0,7);g.fill()}
+  for(const p of piles)if(p.dirty&&p.r)paint(p);
+  if(indoor)return;
+  q.clearRect(0,0,G,G);q.fillStyle='#fff';
+  for(const f of gp){f.v+=(.085-f.v)*1.3*dt;f.u+=(.02*Math.sin(t+f.p)-f.u)*1.5*dt;f.x+=f.u*dt;f.y+=f.v*dt;
+    let dx=f.x-.5,dy=f.y-.5,r=Math.hypot(dx,dy);if(r>.475){if(dy>.2&&on){f.y=.5-Math.sqrt(Math.max(.01,.2-dx*dx))+.03;f.v=0}else{f.x=.5+dx/r*.47;f.y=.5+dy/r*.47;f.u*=-.5;f.v*=-.3}}
+    q.beginPath();q.arc(f.x*G,f.y*G,f.r*G,0,7);q.fill()}
+};
+let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1e3);last=n;if(!document.hidden)step(n/1e3,dt);requestAnimationFrame(loop)};
+if(calm){step(0,0);$('#flake').hidden=true;$('#shake').addEventListener('click',()=>{storm=0;for(let i=0;i<40;i++)step(i/20,.05)})}else requestAnimationFrame(loop);
+/* reading room */
+const row=$('#row');
+/* the year in a book's date picks its shelf; newest stands first */
+const shelves=()=>{const old=books.filter(b=>yearOf(b)<2027),neu=books.filter(b=>yearOf(b)>=2027).reverse();
+row.innerHTML=old.map(b=>spine(b)).join('');
+$('#gh').textContent=neu.length+' of 30';
+$('#goal').innerHTML=Array.from({length:Math.max(30,neu.length)},(_,i)=>{const h=62+(i*23%36);return neu[i]?spine(neu[i]).replace(/height:\d+px/,`height:${h}%`).replace('<a ',`<a aria-label="${esc(neu[i].title)}" `):`<i style="height:${h}%"></i>`}).join('')};shelves();
+const drop1=(b,k,D)=>{const T=1150;b.animate([{transform:`translateY(-900px) rotate(${k*38}deg)`,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translateY(0) rotate(${k*7}deg)`,offset:.5,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translateY(-46px) rotate(${-k*5}deg)`,offset:.68,easing:'cubic-bezier(.6,0,.9,.5)'},{transform:`translateY(0) rotate(${k*2}deg)`,offset:.83},{transform:`translateY(-9px) rotate(${-k}deg)`,offset:.91},{transform:'none'}],{duration:T,delay:D,fill:'backwards'});
+  setTimeout(()=>{const r=b.getBoundingClientRect();if(r.width)for(let n=0;n<9;n++)puff(r.left+R()*r.width,b.parentNode.getBoundingClientRect().bottom)},D+T*.5)};
+const fall=()=>{if(!calm)[...row.children].forEach((b,i)=>drop1(b,i%2?1:-1,i*170))};
+$('#again').onclick=fall;
+let fell=0;const seeRow=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!fell){fell=1;fall()}},{threshold:.25});seeRow.observe(row);
+const dlg=$('#dlg');
+const openBook=b=>{$('#open').innerHTML=`<div class="lp" style="background:${b.bg};color:${b.c}">${emblem(b,230)}<div><h2 id="bt">${esc(b.title)}</h2><p style="margin-top:14px;font-weight:600">${esc(b.author)}</p><p>${esc(b.date)}</p></div></div><div class="rp" tabindex="0">${b.content.trim().split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`;if(!dlg.open)dlg.showModal();$('#open').scrollTop=0};
+$('#shut').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.addEventListener('close',()=>{if(/^#book-/.test(location.hash))history.replaceState(null,'','#library')});
+/* drawn scenes: the admin panel will offer these for each film */
+const bg=x=>`<svg class="bg" viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${x}</svg>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const scenes={
+kuzey:bg('<rect width="1000" height="560" fill="#6d2560"/><circle cx="700" cy="250" r="300" fill="#843173"/><circle cx="700" cy="250" r="210" fill="#9c3f88"/><path d="M0 470h1000v90H0z" fill="#3b0f33"/><use href="#kfront" x="560" y="170" width="330" height="320"/><g><path d="M470 350h120l-16 140H486z" fill="#fff"/><path d="M490 350h20l2 140h-14zM530 350h20l-4 140h-14zM570 350h20l-16 140h-10z" fill="#c4122f"/><g fill="#ffe39a">'+rep(11,i=>`<circle cx="${478+i*10.5}" cy="${344-(i*7%13)}" r="13"/>`)+'</g></g>'),
+savanna:bg('<rect width="1000" height="560" fill="#d4481c"/><path d="M0 150h1000v410H0z" fill="#f78a35"/><path d="M0 270h1000v290H0z" fill="#ffb347"/><circle class="up" cx="640" cy="330" r="135" fill="#fff0a8"/><path d="M0 400q180-70 380-20t620-30v210H0z" fill="#a23a22"/><path d="M0 450q300-50 560-6t440-24v140H0z" fill="#4e1626"/><path d="M822 440q12-90-8-150l14-4q8 26 12 54 16-30 40-46l8 8q-34 30-40 66-6 40 2 74z" fill="#36101f"/><path d="M700 292q30-46 100-44 40-34 100-10 66 0 82 44-70 22-140 10-80 16-142 0z" fill="#36101f"/><g class="dr" stroke="#36101f" stroke-width="4" fill="none" stroke-linecap="round"><path transform="translate(330 60)" d="M470 170q12-12 22 0 10-12 22 0M530 140q9-9 17 0 8-9 17 0M430 126q8-8 15 0 7-8 15 0"/></g>'),
+city:bg('<rect width="1000" height="560" fill="#17204a"/><path d="M0 200h1000v360H0z" fill="#2a2f6b"/><g fill="#0f1535">'+rep(13,i=>`<path d="M${i*80-10} ${170+(i*97%190)}h84v400h-84z"/>`)+'</g><g fill="#ffd36b">'+rep(70,i=>`<path d="M${8+(i*137%980)} ${240+(i*53%230)}h10v14h-10z" opacity="${.35+(i%4)*.2}"/>`)+'</g><path d="M0 490h1000v70H0z" fill="#e0527a"/><path d="M0 490h1000v10H0z" fill="#ffa9bd"/><g><path d="M640 500v-150" stroke="#070b20" stroke-width="9"/><circle cx="640" cy="342" r="46" fill="#ffe39a" opacity=".28"/><circle cx="640" cy="342" r="18" fill="#ffe39a"/><path d="M735 500q-4-60 22-74 26 14 22 74z" fill="#070b20"/><circle cx="757" cy="410" r="14" fill="#070b20"/><path d="M696 404q60-72 122 0z" fill="#c4122f"/></g><g class="rn" stroke="#bcd0ff" stroke-width="2.5" stroke-linecap="round" opacity=".6">'+rep(90,i=>`<path d="M${(i*113)%1030} ${(i*67)%640-70}l-6 25"/>`)+'</g>'),
+sea:bg('<rect width="1000" height="560" fill="#1b6f9c"/><path d="M0 170h1000v390H0z" fill="#58a9c4"/><circle cx="800" cy="215" r="70" fill="#fff0a8"/><path d="M0 330h1000v230H0z" fill="#155a80"/><g class="dr"><path d="M560 372h230l-40 62H602z" fill="#c4122f"/><path d="M676 168v196h-6V168z" fill="#fff"/><path d="M684 180v172h112z" fill="#fff"/><path d="M662 214v138h-88z" fill="#ffd9e2"/></g><path d="M0 424q50-24 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v136H0z" fill="#0f4566"/><path d="M0 482q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v78H0z" fill="#0b3450"/>'),
+mountain:bg('<rect width="1000" height="560" fill="#46508f"/><path d="M0 210h1000v350H0z" fill="#8a7fb5"/><path d="M360 470L640 130l300 340z" fill="#3a3f73"/><path d="M640 130l84 95-40 26-34-24-44 34-44-30z" fill="#fff"/><path d="M0 470l240-220 260 220z" fill="#2f3364"/><path d="M240 250l60 52-34 18-30-16-46 22z" fill="#fff"/><path d="M0 440q260-50 520-10t480-20v150H0z" fill="#f3eefb"/><g fill="#0d4638"><path d="M560 470l30-90 30 90zM860 480l36-110 36 110zM930 500l26-80 26 80z"/></g><path d="M700 470v-46l46-34 46 34v46z" fill="#7a3324"/><path d="M688 428l58-46 58 46-8 8-50-38-50 38z" fill="#fff"/><path d="M732 436h28v34h-28z" fill="#ffd36b"/>'),
+space:bg('<rect width="1000" height="560" fill="#0e1033"/><g fill="#fff">'+rep(90,i=>`<circle cx="${i*173%1000}" cy="${i*89%560}" r="${1+i%3*.8}"/>`)+'</g><circle cx="690" cy="600" r="300" fill="#1d7a72"/><circle cx="720" cy="620" r="290" fill="#2a9c8c"/><g class="fl2"><circle cx="880" cy="190" r="56" fill="#ff9a76"/><path d="M786 224q92 14 190-62" stroke="#ffe0b8" stroke-width="12" fill="none" stroke-linecap="round"/></g><g class="dr"><path d="M560 210q34-66 68 0v74h-68z" fill="#fff"/><circle cx="594" cy="222" r="15" fill="#3d7fd6"/><path d="M560 256l-26 40h26zM628 256l26 40h-26z" fill="#c4122f"/><path d="M576 286h36l-18 50z" fill="#ffc52e"/></g>')};
+const films=S.films.length?S.films:[{title:'Coming soon',meta:'Kuzey has already taken his seat.',scene:'kuzey',rating:0,small:'First ticket',content:'The first film review is still being written. The popcorn is ready.'}];
+const corn=on=>`<svg viewBox="0 0 26 32" aria-hidden="true" opacity="${on?1:.35}"><path d="M3 12h20l-3 19H6z" fill="#fff"/><path d="M7 12h4l1 19H9zM15 12h4l-2 19h-3z" fill="#c4122f"/><g fill="#ffe39a"><circle cx="6" cy="9" r="5"/><circle cx="13" cy="6" r="5.500"/><circle cx="20" cy="9" r="5"/></g></svg>`;
+$('#tix').innerHTML=films.map((f,i)=>`<button class="tick" type="button" data-i="${i}">${esc(f.title)}<small>${esc(f.small||f.meta)}</small></button>`).join('');
+const stage=$('#stage'),wait=ms=>new Promise(k=>setTimeout(k,calm?0:ms));let run=0;
+const show=async i=>{const f=films[i],me=++run,was=stage.classList.contains('on');stage.classList.remove('on');if(was)await wait(1400);if(me!==run)return;
+  if(!calm){$('#scr').innerHTML='<div id="lead" aria-hidden="true"><span></span></div>';stage.classList.add('on');for(const n of[3,2,1]){$('#lead span').textContent=n;$('#lead').animate([{'--a':'0%'},{'--a':'100%'}],560);await wait(n===3?900:520);if(me!==run)return}}
+  $('#scr').innerHTML=(scenes[f.scene]||scenes.city)+`<div class="ti"><h3>${esc(f.title)}</h3><p>${esc(f.meta)}</p>${f.rating?`<div class="pop" role="img" aria-label="${f.rating} out of 5">${rep(5,k=>corn(k<f.rating))}</div>`:''}</div><div class="rv" tabindex="0">${f.content.trim().split(/\n\s*\n/).map(x=>`<p>${esc(x.trim())}</p>`).join('')}</div>`;stage.classList.add('on')};
+$('#tix').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);stage.scrollIntoView({block:'center'})}};
+const seeStage=new IntersectionObserver(e=>{if(e[0].isIntersecting){seeStage.disconnect();setTimeout(()=>show(0),500)}},{threshold:.5});seeStage.observe(stage);
+/* window snow */
+const wc=$('#wsnow'),wq=wc.getContext('2d');let wf=Array.from({length:90},()=>({x:R(),y:R(),z:.4+R(),p:R()*6}));
+const winSnow=(t,dt)=>{const w=wc.clientWidth,h=wc.clientHeight;if(!w)return;if(wc.width!==w*2){wc.width=w*2;wc.height=h*2}wq.setTransform(2,0,0,2,0,0);wq.clearRect(0,0,w,h);wq.fillStyle='#fff';for(const f of wf){f.y+=f.z*.09*dt;f.x+=Math.sin(t+f.p)*.012*dt;if(f.y>1){f.y=0;f.x=R()}wq.beginPath();wq.arc(f.x*w,f.y*h,f.z*2,0,7);wq.fill()}};
+/* views: home, or the reading room */
+const views=['home','library','work','certs'];
+const route=()=>{const h=location.hash||S.start,b=/^#book-(\d+)$/.exec(h),v=b||h==='#films'?'library':views.slice(1).find(x=>h==='#'+x)||'home',ch=route.v!==v;indoor=v==='library';for(const x of views)$('#'+x).hidden=x!==v;$('#flake').hidden=indoor||calm;sky.style.opacity=v==='home'?1:.45;
+  document.body.style.background={library:'var(--foot)',work:'var(--proj)',certs:'var(--jour)'}[v]||'';
+  if(ch){route.v=v;if(!indoor)size();if(v==='home')gfit();const t=v==='home'&&h.length>1&&document.getElementById(h.slice(1));t?t.scrollIntoView({behavior:'instant'}):h==='#films'?$('#films').scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}
+  if(b){const k=books.find(x=>x.id==b[1]);if(k)openBook(k)}else if(dlg.open)dlg.close()};
+addEventListener('hashchange',route);route();if(calm)winSnow(0,0);
+$('#flake').onclick=e=>{on=!on;e.target.textContent=on?'Stop snow':'Let it snow'};
+if(!S.cv)$('#cv').parentNode.hidden=true;
+$('#bday').onclick=e=>{const b=$('#bday'),c=b.getBoundingClientRect();b.classList.toggle('out');if(!calm&&b.classList.contains('out'))for(let i=0;i<26;i++)puff(c.left+17,c.top+8)};
+/* chat, same helper as before */
+const KEY='bukre_cat_chat_v1',box=$('#say');let msgs=[{who:'bot',text:"Miaow, I'm Kuzey. Ask me about Bükre's projects, book reviews or contact. Türkçe de olur."}];
+try{const m=JSON.parse(sessionStorage.getItem(KEY));if(Array.isArray(m)&&m.length)msgs=m}catch{}
+const line=m=>{const p=document.createElement('p');p.textContent=m.text;if(m.who==='user')p.className='me';$('#clog').append(p);$('#clog').scrollTop=1e6;return p};msgs.forEach(line);
+const mode=x=>{box.hidden=!x;$('#chat').hidden=x!=='chat';$('#nudge').hidden=x!=='nudge';if(x==='chat'){$('#clog').scrollTop=1e6;$('#ci').focus()}};
+const NK='bukre_games_nudge_v1',seen=()=>{try{return Date.now()-(+localStorage.getItem(NK)||0)<7*864e5}catch{return true}},mark=()=>{try{localStorage.setItem(NK,Date.now())}catch{}};
+const shut=()=>{if(!$('#nudge').hidden)mark();mode('')};
+$('#cat').onclick=()=>{const open=!box.hidden&&!$('#chat').hidden;if(!$('#nudge').hidden)mark();mode(open?'':'chat')};
+$('#sx').onclick=$('#later').onclick=$('#play').onclick=shut;
+setTimeout(()=>{if(box.hidden&&!dlg.open&&!seen())mode('nudge')},20000);
+$('#cf').onsubmit=async e=>{e.preventDefault();const text=$('#ci').value.trim();if(!text)return;$('#ci').value='';const put=m=>{msgs.push(m);msgs=msgs.slice(-40);try{sessionStorage.setItem(KEY,JSON.stringify(msgs))}catch{}};
+  const u={who:'user',text};put(u);line(u);const w=line({who:'bot',text:'Thinking...'});let a;
+  try{const q=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});a=(await q.json()).reply||"I can't answer that right now. Please try again."}catch{a="I couldn't connect. Please try again."}
+  w.textContent=a;put({who:'bot',text:a});$('#clog').scrollTop=1e6};
+}
+</script>
+</body>
+</html>{% endraw %}

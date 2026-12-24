@@ -59,6 +59,27 @@
       ],
       "en": "The cat is just a cozy mascot for this corner of the website! Ask me about projects, books, or contact.",
       "tr": "Kedi bu sitenin küçük maskotu! Projeler, kitaplar veya iletişim hakkında sorabilirsin."
+    },
+    {
+      "keywords": [
+        "game",
+        "games",
+        "play",
+        "fun",
+        "hobby",
+        "hobbies",
+        "free time",
+        "bileoyun",
+        "oyun",
+        "oyunlar",
+        "oyna",
+        "eğlence",
+        "hobi",
+        "hobilerin",
+        "boş zaman"
+      ],
+      "en": "Off the clock, Bükre builds tiny browser games just for fun: a memory game, a 'Who am I?' guessing game and a number race to play with friends. Take a break at https://bileoyun.pythonanywhere.com 🎲",
+      "tr": "Bükre boş zamanlarında sadece eğlencesine küçük tarayıcı oyunları yapıyor: bir hafıza oyunu, 'Ben Kimim?' tahmin oyunu ve arkadaşlarla oynanan bir sayı yarışı. Bir mola ver: https://bileoyun.pythonanywhere.com 🎲"
     }
   ]
 }

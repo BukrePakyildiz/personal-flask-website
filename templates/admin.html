@@ -1,122 +1,100 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Site Yönetimi</title>
-  <style>
-    :root { --bg:#121316; --card:#1a1c22; --ink:#f3efe8; --muted:#a7a29a; --line:#2c303a; --accent:#e0a96d; --ok:#69c99b; --danger:#e06c75; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; padding:32px 18px 64px; }
-    .wrap { max-width:960px; margin:0 auto; display:grid; gap:18px; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .top h1 { margin:0; font-size:1.35rem; font-weight:600; }
-    .actions { display:flex; gap:8px; align-items:center; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
-    .card h2 { margin:0 0 14px; font-size:1rem; font-weight:600; color:var(--accent); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
-    .full { grid-column:1 / -1; }
-    input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#111317; color:var(--ink); font-size:.92rem; }
-    textarea { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; min-height:110px; resize:vertical; }
-    input:focus, textarea:focus { outline:none; border-color:var(--accent); }
-    button, .link-btn { padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:#232730; color:var(--ink); font-size:.88rem; cursor:pointer; text-decoration:none; }
-    .btn-accent { background:var(--accent); color:#151311; border-color:transparent; font-weight:600; }
-    .btn-danger { border-color:rgba(224,108,117,.4); color:#ffb3b8; background:transparent; }
-    .list { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px; }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:#13151a; border:1px solid rgba(255,255,255,.05); }
-    .muted { color:var(--muted); font-size:.84rem; }
-    .msg { padding:12px 14px; border-radius:12px; font-size:.9rem; }
-    .ok { background:rgba(105,201,155,.12); border:1px solid rgba(105,201,155,.35); color:#b9f0d4; }
-    .err { background:rgba(224,108,117,.14); border:1px solid rgba(224,108,117,.4); color:#ffb3b8; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site yönetimi</title>
+<link rel="icon" href="/static/kuzey.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--plum:#4a1540;--ink:#3b0f33;--cherry:#c4122f;--green:#12503a;--pink:#ffd0da}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff3f6;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+.w{width:min(900px,100% - 32px);margin-inline:auto}
+header{background:var(--plum);color:#fff}
+header .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:16px}
+header img{width:52px}
+h1,h2,h3{font-family:Gabarito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:30px;margin-right:auto}h2{font-size:34px}
+header a{color:#fff;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding:14px 0;font-weight:600}nav a{color:var(--cherry);padding:6px 0}
+section{padding:34px 0;border-top:3px solid var(--plum)}
+section>p{margin:8px 0 0}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.f label{font-weight:700;display:grid;gap:5px;align-content:start}.f .all{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid #b996b0;border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.5 Figtree,sans-serif}
+textarea{min-height:170px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--pink);border-color:var(--plum)}
+.f .ck{display:flex;align-items:center;gap:10px}.ck input{width:24px;min-height:24px;accent-color:var(--cherry)}
+button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--cherry);color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer}
+button.g{background:var(--green)}button.d{background:none;color:var(--cherry);padding:0 8px;text-decoration:underline}
+header button{background:none;text-decoration:underline;padding:0}
+details{border-top:1px solid #d9bcd1}details:first-of-type{margin-top:26px}
+summary{cursor:pointer;padding:13px 0;font-weight:700}summary span{font-weight:400;color:#74506c}
+details>div{padding:0 0 22px}
+.wish{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid #d9bcd1}.wish p{flex:1 1 260px;margin:0;overflow-wrap:anywhere}
+.wish form{margin:0}
+.msg{margin:20px 0 0;padding:14px 18px;border-radius:12px;background:#d8efe2;color:#0b3a29;font-weight:600}.err{background:#ffd6db;color:#7d0a1d}
+@media(max-width:640px){form.f{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>Site Yönetimi</h1>
-        <div class="muted">site_data.json · tek kaynak</div>
-      </div>
-      <div class="actions">
-        <a class="link-btn" href="/" target="_blank">Siteyi Aç</a>
-        <form method="post" action="{{ url_for('admin_logout') }}" style="margin:0;">
-          <button type="submit">Çıkış</button>
-        </form>
-      </div>
-    </div>
+{% macro hid(action, id='', index='') %}<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="{{ action }}">{% if id != '' %}<input type="hidden" name="id" value="{{ id }}">{% endif %}{% if index != '' %}<input type="hidden" name="index" value="{{ index }}">{% endif %}{% endmacro %}
+{% macro remove(action, name, id='', index='') %}<form method="post" onsubmit="return confirm(this.dataset.q)" data-q="“{{ name }}” silinsin mi? Bu geri alınamaz.">{{ hid(action, id, index) }}<button class="d" type="submit">Sil</button></form>{% endmacro %}
+{% macro book(b) %}<form class="f" method="post">{{ hid('save_book', b.id or '') }}
+<label>Kitabın adı<input name="title" required value="{{ b.title or '' }}"></label>
+<label>Yazar<input name="author" value="{{ b.summary or '' }}"></label>
+<label>Bitirdiğin gün<input name="date" type="date" value="{{ b.iso or today }}"></label>
+<label>Kitabın çizimi<select name="emblem">{% for k, v in emblems.items() %}<option value="{{ k }}"{% if k == b.emblem %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label class="all">Yorumun (paragraflar arasında boş satır bırak)<textarea name="content">{{ b.content or '' }}</textarea></label>
+<label class="ck all"><input type="checkbox" name="fav" value="1"{% if b.fav %} checked{% endif %}>Favorim, sırtında kalp çıksın</label>
+<div class="all"><button type="submit">{{ 'Değişiklikleri kaydet' if b.id else 'Rafa ekle' }}</button></div></form>{% endmacro %}
+{% macro film(f) %}<form class="f" method="post">{{ hid('save_film', f.id or '') }}
+<label>Filmin ya da dizinin adı<input name="title" required value="{{ f.title or '' }}"></label>
+<label>Kısa bilgi<input name="meta" placeholder="Greta Gerwig, 2019. Film" value="{{ f.meta or '' }}"></label>
+<label>Perdedeki sahne<select name="scene">{% for k, v in scenes.items() %}<option value="{{ k }}"{% if k == f.scene %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Patlamış mısır puanı<select name="rating"><option value="">Puan verme</option>{% for n in range(1, 6) %}<option value="{{ n }}"{% if n == f.rating %} selected{% endif %}>{{ n }} / 5</option>{% endfor %}</select></label>
+<label class="all">Yorumun (paragraflar arasında boş satır bırak)<textarea name="content">{{ f.content or '' }}</textarea></label>
+<div class="all"><button type="submit">{{ 'Değişiklikleri kaydet' if f.id else 'Bilet kes' }}</button></div></form>{% endmacro %}
+{% macro proj(p, i='') %}<form class="f" method="post">{{ hid('save_project', '', i) }}
+<label>Projenin adı<input name="title" required value="{{ p.title or '' }}"></label>
+<label>Araçlar<input name="category" value="{{ p.category or '' }}"></label>
+<label class="all">Açıklama<input name="description" value="{{ p.description or '' }}"></label>
+<label class="all">Link<input name="link" type="url" placeholder="https://github.com/..." value="{{ p.link or '' }}"></label>
+<div class="all"><button type="submit">{{ 'Değişiklikleri kaydet' if i != '' else 'Projeyi ekle' }}</button></div></form>{% endmacro %}
+{% set waiting = wishes|rejectattr('ok')|list %}{% set hung = wishes|selectattr('ok')|list %}
+<header><div class="w"><img src="/static/kuzey.svg" alt=""><h1>Site yönetimi</h1><a href="/" target="_blank">Siteyi aç</a>
+<form method="post" action="{{ url_for('admin_logout') }}"><button type="submit">Çıkış yap</button></form></div></header>
+<div class="w">
+<nav><a href="#kitap">Kitaplar</a><a href="#film">Filmler</a><a href="#dilek">Dilekler{% if waiting %} ({{ waiting|length }} yeni){% endif %}</a><a href="#proje">Projeler</a><a href="#cv">CV</a></nav>
+{% if message %}<p class="msg" role="status">{{ message }}</p>{% endif %}{% if error %}<p class="msg err" role="alert">{{ error }}</p>{% endif %}
 
-    {% if message %}<div class="msg ok">{{ message }}</div>{% endif %}
-    {% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+<section id="kitap" style="border:0"><h2>Şu an okuduğun kitap</h2>
+<form class="f" method="post">{{ hid('reading') }}
+<label>Kitabın adı<input name="title" value="{{ data.currently_reading.title }}"></label>
+<label>Yazar<input name="author" value="{{ data.currently_reading.author }}"></label>
+<label class="all">Kısa not (İngilizce)<input name="note" value="{{ data.currently_reading.note }}"></label>
+<div class="all"><button type="submit">Kaydet</button></div></form></section>
 
-    <section class="card">
-      <h2>Şu An Okunan Kitap</h2>
-      <form method="post" class="grid">
-        <input type="hidden" name="action" value="reading">
-        <input name="reading_title" placeholder="Kitap adı" value="{{ data.currently_reading.title }}">
-        <input name="reading_author" placeholder="Yazar" value="{{ data.currently_reading.author }}">
-        <input name="reading_note" placeholder="Kısa not (opsiyonel)" value="{{ data.currently_reading.note }}">
-        <div class="full"><button class="btn-accent" type="submit">Okunan Kitabı Kaydet</button></div>
-      </form>
-    </section>
+<section><h2>Bitirdiğin kitabı ekle</h2><p>Tarihteki yıl, kitabın hangi rafa düşeceğini belirler.</p>{{ book({}) }}
+{% for b in books %}<details><summary>{{ b.title }}{% if b.fav %} ♥{% endif %} <span>{{ b.date }}</span></summary><div>{{ book(b) }}{{ remove('delete_book', b.title, b.id) }}</div></details>{% endfor %}</section>
 
-    <section class="card">
-      <h2>Yeni Blog / Kitap Yorumu</h2>
-      <form method="post" class="grid">
-        <input type="hidden" name="action" value="add_post">
-        <input name="post_title" placeholder="Başlık" required>
-        <input name="post_category" value="Book Review">
-        <input name="post_date" placeholder="December 22, 2026">
-        <input name="post_summary" placeholder="Özet / by Yazar">
-        <input class="full" name="post_image" placeholder="static/ altındaki görsel adı">
-        <textarea class="full" name="post_content" placeholder="İçerik"></textarea>
-        <div class="full"><button class="btn-accent" type="submit">Yazı Ekle</button></div>
-      </form>
-      <ul class="list">
-        {% for post in data.blog_posts %}
-          <li class="row">
-            <span>#{{ post.id }} — {{ post.title }} <span class="muted">({{ post.date }})</span></span>
-            <form method="post" style="margin:0;">
-              <input type="hidden" name="action" value="delete_post">
-              <input type="hidden" name="post_id" value="{{ post.id }}">
-              <button class="btn-danger" type="submit">Sil</button>
-            </form>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
+<section id="film"><h2>Film ya da dizi ekle</h2>{{ film({}) }}
+{% for f in data.films %}<details><summary>{{ f.title }} <span>{{ f.meta }}</span></summary><div>{{ film(f) }}{{ remove('delete_film', f.title, f.id) }}</div></details>{% endfor %}</section>
 
-    <section class="card">
-      <h2>Yeni Proje</h2>
-      <form method="post" class="grid">
-        <input type="hidden" name="action" value="add_project">
-        <input name="proj_title" placeholder="Proje adı" required>
-        <input name="proj_category" placeholder="Kategori / Araçlar">
-        <input name="proj_description" placeholder="Kısa açıklama">
-        <input name="proj_link" placeholder="https://github.com/...">
-        <div class="full"><button class="btn-accent" type="submit">Proje Ekle</button></div>
-      </form>
-      <ul class="list">
-        {% for proj in data.projects %}
-          <li class="row">
-            <span>{{ proj.title }} <span class="muted">({{ proj.category }})</span></span>
-            <form method="post" style="margin:0;">
-              <input type="hidden" name="action" value="delete_project">
-              <input type="hidden" name="proj_index" value="{{ loop.index0 }}">
-              <button class="btn-danger" type="submit">Sil</button>
-            </form>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
+<section id="dilek"><h2>Ziyaretçi dilekleri</h2>
+{% if not wishes %}<p>Henüz dilek yok. Biri yazınca burada onayını bekleyecek.</p>{% endif %}
+{% for w in waiting + hung %}<div class="wish"><p>{{ w.t }}{% if w.n %} <strong>{{ w.n }}</strong>{% endif %}<br><small>{{ w.date }}, {{ 'sitede görünüyor' if w.ok else 'onayını bekliyor' }}</small></p>
+{% if not w.ok %}<form method="post">{{ hid('wish_ok', w.id) }}<button class="g" type="submit">İpe as</button></form>{% endif %}{{ remove('wish_delete', w.t, w.id) }}</div>{% endfor %}
+<h2 style="margin-top:44px">Senin 2027 dileklerin</h2>
+<form class="f" method="post">{{ hid('my_wishes') }}<label class="all">Her satıra bir dilek<textarea name="wishes">{{ data.my_wishes|join('\n') }}</textarea></label><div class="all"><button type="submit">Kaydet</button></div></form></section>
 
-    <section class="card">
-      <h2>Ham JSON</h2>
-      <form method="post">
-        <input type="hidden" name="action" value="raw_json">
-        <textarea name="raw_json" style="min-height:220px;margin-bottom:10px;">{{ raw_json }}</textarea>
-        <button type="submit">JSON'u Kaydet</button>
-      </form>
-    </section>
-  </div>
+<section id="proje"><h2>Proje ekle</h2>{{ proj({}) }}
+{% for p in data.projects %}<details><summary>{{ p.title }}</summary><div>{{ proj(p, loop.index0) }}{{ remove('delete_project', p.title, '', loop.index0) }}</div></details>{% endfor %}</section>
+
+<section id="cv"><h2>CV</h2><p>{% if cv %}Sitede bir CV var: <a href="/cv">indirip bak</a>. Yenisini yüklersen onun yerine geçer.{% else %}Henüz CV yok, bu yüzden indirme butonu sitede görünmüyor.{% endif %}</p>
+<form class="f" method="post" enctype="multipart/form-data">{{ hid('cv') }}<label class="all">PDF dosyası<input name="cv" type="file" accept="application/pdf" required></label><div class="all"><button type="submit">CV'yi yükle</button></div></form></section>
+</div>
 </body>
 </html>

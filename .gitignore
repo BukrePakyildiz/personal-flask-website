@@ -3,3 +3,6 @@
 site_data.json
 *.pyc
 __pycache__/
+
+wishes.json
+*.pdf

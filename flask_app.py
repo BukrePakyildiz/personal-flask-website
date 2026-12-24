@@ -2,154 +2,222 @@ import json
 import os
 import secrets
 import sys
+import time
+from datetime import date, datetime
 from functools import wraps
 from pathlib import Path
+
 from flask import (
-    Flask,
-    abort,
-    jsonify,
-    redirect,
-    render_template,
-    request,
-    session,
-    url_for,
+    Flask, abort, jsonify, redirect, render_template, request, send_file, session, url_for,
 )
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
+app.config.update(SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=8 * 1024 * 1024)
 
-DATA_PATH = Path.home() / "mysite" / "site_data.json"
+DATA_DIR = Path.home() / "mysite"
+DATA_PATH = DATA_DIR / "site_data.json"
+WISH_PATH = DATA_DIR / "wishes.json"
+CV_PATH = DATA_DIR / "Bukre_Pakyildiz_CV.pdf"
 
-DEFAULT_BLOG_POSTS = [
-    {
-        "id": 6,
-        "title": "Anne of Green Gables",
-        "category": "Book Review",
-        "date": "December 12, 2026",
-        "image": "anne-with-an-e.jpeg",
-        "summary": "by L. M. Montgomery",
-        "content": "When you read a book matters a great deal...",
-    },
-]
-
-DEFAULT_PROJECTS = [
-    {
-        "category": "SAP SD · Python · SQL (DuckDB) · Looker Studio",
-        "title": "SAP Order-to-Cash Analysis: All You Need Cosmetics",
-        "description": (
-            "Investigated O2C delivery, warehouse, and return delays across ~34,000 orders "
-            "and 638M TL revenue on SAP SD tables (VBAK, VBAP, LIKP, VBRK) via Python & "
-            "DuckDB SQL, delivering Looker Studio insights and ~6.5M TL/year refund savings."
-        ),
-        "link": "https://github.com/BukrePakyildiz/sap-order-to-cash-analysis",
-    },
-]
-
-DEFAULT_DATA = {
-    "currently_reading": {
-        "title": "Kitap Adı",
-        "author": "Yazar Adı",
-        "note": "",
-    },
-    "blog_posts": DEFAULT_BLOG_POSTS,
-    "projects": DEFAULT_PROJECTS,
+# Kitap çizimleri ve film sahneleri: anahtar -> paneldeki adı (çizimler templates/site.html içinde)
+EMBLEMS = {
+    "hat": "Hasır şapka", "tea": "Çay", "river": "Nehir ve güneş", "factory": "Fabrika",
+    "house": "Ev", "cup": "Kahve fincanı", "moon": "Ay ve yıldız", "heart": "Kalp",
+    "flower": "Çiçek", "key": "Anahtar", "boat": "Yelkenli", "bird": "Kuş", "star": "Yıldız", "eye": "Göz",
 }
+OLD_EMBLEMS = {6: "hat", 5: "tea", 4: "river", 3: "factory", 2: "house", 1: "cup"}
+SCENES = {
+    "savanna": "Gün batımında savan", "city": "Yağmurlu gece şehri", "space": "Uzay",
+    "sea": "Deniz ve yelkenli", "mountain": "Karlı dağ ve kulübe",
+}
+DEFAULT_WISHES = [
+    "Travel, a lot",
+    "Visit my best friend in New York",
+    "Start my first job",
+    "Take my mum, dad and sister to dinner with my first salary",
+    "Get my German to B2",
+    "Learn Russian, then go to Russia",
+    "Finish at least 30 books, read or listened to",
+    "Take IELTS and earn a C1 certificate",
+]
 
 
-def load_site_data() -> dict:
-    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if not DATA_PATH.exists():
-        save_site_data(DEFAULT_DATA)
-        return json.loads(json.dumps(DEFAULT_DATA))
-    try:
-        data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return json.loads(json.dumps(DEFAULT_DATA))
+# ---------- veri ----------
+def read_json(path, fallback):
+    if not path.exists():
+        return fallback
+    return json.loads(path.read_text(encoding="utf-8"))
 
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_site_data():
+    data = read_json(DATA_PATH, {})
     data.setdefault("currently_reading", {"title": "", "author": "", "note": ""})
     data.setdefault("blog_posts", [])
     data.setdefault("projects", [])
+    data.setdefault("films", [])
+    data.setdefault("my_wishes", list(DEFAULT_WISHES))
     return data
 
 
-def save_site_data(data: dict) -> None:
-    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = DATA_PATH.with_suffix(".tmp")
-    tmp_path.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    tmp_path.replace(DATA_PATH)
+def save_site_data(data):
+    write_json(DATA_PATH, data)
 
 
-def admin_required(view):
-    @wraps(view)
-    def wrapped(*args, **kwargs):
-        if not session.get("is_admin"):
-            return redirect(url_for("admin_login", next=request.path))
-        return view(*args, **kwargs)
+def load_wishes():
+    return read_json(WISH_PATH, [])
 
-    return wrapped
+
+def to_iso(text):
+    try:
+        return datetime.strptime((text or "").strip(), "%B %d, %Y").date().isoformat()
+    except ValueError:
+        return ""
+
+
+def from_iso(text):
+    try:
+        return date.fromisoformat(text).strftime("%B %d, %Y")
+    except (TypeError, ValueError):
+        return date.today().strftime("%B %d, %Y")
+
+
+def sorted_posts(data):
+    return sorted(data["blog_posts"], key=lambda p: (to_iso(p.get("date")), p.get("id", 0)), reverse=True)
+
+
+def emblem_of(post):
+    return post.get("emblem") or OLD_EMBLEMS.get(post.get("id"), "star")
+
+
+# ---------- ziyaretçi sayfaları ----------
+def site_page(start="", title="Bükre Pakyıldız"):
+    data = load_site_data()
+    public = {
+        "start": start,
+        "reading": data["currently_reading"],
+        "books": [
+            {
+                "id": p.get("id"), "title": p.get("title", ""), "date": p.get("date", ""),
+                "author": p.get("summary", ""), "content": p.get("content", ""),
+                "emblem": emblem_of(p), "fav": bool(p.get("fav")),
+            }
+            for p in sorted_posts(data)
+        ],
+        "projects": [
+            {k: p.get(k, "") for k in ("title", "category", "description", "link")} for p in data["projects"]
+        ],
+        "films": [
+            {k: f.get(k, "") for k in ("title", "meta", "scene", "rating", "content")} for f in data["films"]
+        ],
+        "mywishes": data["my_wishes"],
+        "wishes": [{"t": w["t"], "n": w.get("n", "")} for w in load_wishes() if w.get("ok")],
+        "cv": CV_PATH.exists(),
+    }
+    return render_template("site.html", data=public, title=title)
 
 
 @app.route("/")
 def home():
-    data = load_site_data()
-    return render_template(
-        "index.html",
-        currently_reading=data["currently_reading"],
-    )
-
-
-@app.route("/blog")
-def blog():
-    data = load_site_data()
-    return render_template("blog.html", posts=data["blog_posts"])
+    return site_page()
 
 
 @app.route("/projects")
 def projects():
-    data = load_site_data()
-    return render_template("projects.html", projects=data["projects"])
-
-
-@app.route("/blog/<int:post_id>")
-def post_detail(post_id):
-    data = load_site_data()
-    post = next((p for p in data["blog_posts"] if p.get("id") == post_id), None)
-    if post is None:
-        abort(404)
-    return render_template("post_detail.html", post=post)
-
-
-@app.route("/publications")
-def publications():
-    data = load_site_data()
-    return render_template("index.html", currently_reading=data["currently_reading"])
+    return site_page("#work", "Projects | Bükre Pakyıldız")
 
 
 @app.route("/certifications")
 def certifications():
-    return render_template("certifications.html")
+    return site_page("#certs", "Certificates | Bükre Pakyıldız")
+
+
+@app.route("/publications")
+def publications():
+    return site_page("#path")
+
+
+@app.route("/blog")
+def blog():
+    return site_page("#library", "Books & films | Bükre Pakyıldız")
+
+
+@app.route("/blog/<int:post_id>")
+def post_detail(post_id):
+    post = next((p for p in load_site_data()["blog_posts"] if p.get("id") == post_id), None)
+    if post is None:
+        abort(404)
+    return site_page(f"#book-{post_id}", f"{post.get('title')} | Bükre Pakyıldız")
+
+
+@app.route("/cv")
+def cv():
+    if not CV_PATH.exists():
+        abort(404)
+    response = send_file(CV_PATH, mimetype="application/pdf", as_attachment=True, download_name=CV_PATH.name)
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response
 
 
 @app.post("/api/chat")
 def api_chat():
-    if "/home/bukrep/mysite" not in sys.path:
-        sys.path.insert(0, "/home/bukrep/mysite")
+    if str(DATA_DIR) not in sys.path:
+        sys.path.insert(0, str(DATA_DIR))
     from chat_helper import build_reply
 
     data = load_site_data()
     payload = request.get_json(silent=True) or {}
     reply, err = build_reply(
-        payload.get("message", ""),
-        blog_posts=data["blog_posts"],
+        str(payload.get("message", "")),
+        blog_posts=sorted_posts(data),
         projects=data["projects"],
         currently_reading=data["currently_reading"],
     )
     if err:
         return jsonify({"error": err}), 400
     return jsonify({"reply": reply})
+
+
+recent_wishes = []
+
+
+@app.post("/api/wish")
+def api_wish():
+    payload = request.get_json(silent=True) or {}
+    text = " ".join(str(payload.get("t") or "").split())[:90]
+    name = " ".join(str(payload.get("n") or "").split())[:24]
+    if not text:
+        return jsonify({"error": "empty"}), 400
+    if payload.get("site"):  # insanların görmediği tuzak alan: dolduran bottur
+        return jsonify({"ok": True})
+    now = time.time()
+    recent_wishes[:] = [t for t in recent_wishes if now - t < 3600]
+    wishes = load_wishes()
+    if len(recent_wishes) >= 20 or sum(not w.get("ok") for w in wishes) >= 100:
+        return jsonify({"error": "busy"}), 429
+    recent_wishes.append(now)
+    wishes.insert(0, {
+        "id": secrets.token_hex(6), "t": text, "n": name, "ok": False, "date": date.today().isoformat(),
+    })
+    write_json(WISH_PATH, wishes)
+    return jsonify({"ok": True})
+
+
+# ---------- yönetim paneli ----------
+def admin_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not session.get("is_admin"):
+            return redirect(url_for("admin_login"))
+        return view(*args, **kwargs)
+    return wrapped
 
 
 @app.route("/admin/login", methods=["GET", "POST"])
@@ -160,6 +228,7 @@ def admin_login():
         password = request.form.get("password", "")
         if expected and secrets.compare_digest(password.encode("utf-8"), expected.encode("utf-8")):
             session["is_admin"] = True
+            session["csrf"] = secrets.token_hex(16)
             return redirect(url_for("admin_panel"))
         error = "Parola hatalı veya ADMIN_PASSWORD tanımlı değil."
     return render_template("admin_login.html", error=error)
@@ -172,83 +241,132 @@ def admin_logout():
     return redirect(url_for("admin_login"))
 
 
+def field(name, limit=20000):
+    return request.form.get(name, "").replace("\r\n", "\n").strip()[:limit]
+
+
+def next_id(items):
+    return max((i.get("id", 0) for i in items), default=0) + 1
+
+
+def apply_action(action, data):
+    """Formu uygular, kullanıcıya gösterilecek mesajı döndürür."""
+    item_id = int(field("id") or 0)
+
+    if action == "reading":
+        data["currently_reading"] = {k: field(k) for k in ("title", "author", "note")}
+        return "Şu an okuduğun kitap güncellendi."
+
+    if action == "save_book":
+        posts = data["blog_posts"]
+        author = field("author")
+        values = {
+            "title": field("title"), "date": from_iso(field("date")), "content": field("content"),
+            "summary": author if not author or author.lower().startswith("by ") else f"by {author}",
+            "emblem": field("emblem") if field("emblem") in EMBLEMS else "star",
+            "fav": bool(request.form.get("fav")),
+        }
+        if not values["title"]:
+            raise ValueError("Kitabın adı boş olamaz.")
+        post = next((p for p in posts if p.get("id") == item_id), None)
+        if post:
+            post.update(values)
+            return f"“{values['title']}” güncellendi."
+        posts.insert(0, {"id": next_id(posts), "category": "Book Review", "image": "", **values})
+        reading = data["currently_reading"]
+        if reading.get("title", "").casefold() == values["title"].casefold():
+            data["currently_reading"] = {"title": "", "author": "", "note": ""}
+            return f"“{values['title']}” rafa eklendi, komodinden kaldırıldı. Yeni okuduğun kitabı yazabilirsin."
+        return f"“{values['title']}” rafa eklendi."
+
+    if action == "save_film":
+        films = data["films"]
+        rating = field("rating")
+        values = {
+            "title": field("title"), "meta": field("meta"), "content": field("content"),
+            "scene": field("scene") if field("scene") in SCENES else "city",
+            "rating": int(rating) if rating in {"1", "2", "3", "4", "5"} else 0,
+        }
+        if not values["title"]:
+            raise ValueError("Filmin adı boş olamaz.")
+        film = next((f for f in films if f.get("id") == item_id), None)
+        if film:
+            film.update(values)
+            return f"“{values['title']}” güncellendi."
+        films.insert(0, {"id": next_id(films), **values})
+        return f"“{values['title']}” için bilet kesildi."
+
+    if action == "save_project":
+        values = {k: field(k) for k in ("title", "category", "description", "link")}
+        if not values["title"]:
+            raise ValueError("Projenin adı boş olamaz.")
+        if values["link"] and not values["link"].startswith(("https://", "http://")):
+            raise ValueError("Proje linki https:// ile başlamalı.")
+        index = int(field("index") or -1)
+        if 0 <= index < len(data["projects"]):
+            data["projects"][index].update(values)
+            return f"“{values['title']}” güncellendi."
+        data["projects"].insert(0, values)
+        return f"“{values['title']}” eklendi."
+
+    if action == "delete_book":
+        data["blog_posts"] = [p for p in data["blog_posts"] if p.get("id") != item_id]
+        return "Kitap silindi."
+    if action == "delete_film":
+        data["films"] = [f for f in data["films"] if f.get("id") != item_id]
+        return "Film silindi."
+    if action == "delete_project":
+        index = int(field("index") or -1)
+        if 0 <= index < len(data["projects"]):
+            data["projects"].pop(index)
+        return "Proje silindi."
+
+    if action == "my_wishes":
+        data["my_wishes"] = [w.strip() for w in field("wishes").split("\n") if w.strip()]
+        return "Dileklerin güncellendi."
+    raise ValueError("Bilinmeyen işlem.")
+
+
 @app.route("/admin", methods=["GET", "POST"])
 @admin_required
 def admin_panel():
-    data = load_site_data()
-    message = None
-    error = None
-
+    message = error = None
     if request.method == "POST":
-        action = request.form.get("action")
-
-        if action == "reading":
-            data["currently_reading"] = {
-                "title": request.form.get("reading_title", "").strip(),
-                "author": request.form.get("reading_author", "").strip(),
-                "note": request.form.get("reading_note", "").strip(),
-            }
-            save_site_data(data)
-            message = "Şu an okunan kitap güncellendi."
-
-        elif action == "add_post":
-            posts = data["blog_posts"]
-            next_id = max((p.get("id", 0) for p in posts), default=0) + 1
-            new_post = {
-                "id": next_id,
-                "title": request.form.get("post_title", "").strip(),
-                "category": request.form.get("post_category", "Book Review").strip(),
-                "date": request.form.get("post_date", "").strip(),
-                "image": request.form.get("post_image", "").strip(),
-                "summary": request.form.get("post_summary", "").strip(),
-                "content": request.form.get("post_content", "").strip(),
-            }
-            posts.insert(0, new_post)
-            save_site_data(data)
-            message = f"Yazı eklendi (#{next_id})."
-
-        elif action == "delete_post":
-            post_id = int(request.form.get("post_id", "0"))
-            data["blog_posts"] = [p for p in data["blog_posts"] if p.get("id") != post_id]
-            save_site_data(data)
-            message = f"Yazı silindi (#{post_id})."
-
-        elif action == "add_project":
-            new_project = {
-                "title": request.form.get("proj_title", "").strip(),
-                "category": request.form.get("proj_category", "").strip(),
-                "description": request.form.get("proj_description", "").strip(),
-                "link": request.form.get("proj_link", "").strip(),
-            }
-            data["projects"].insert(0, new_project)
-            save_site_data(data)
-            message = "Proje eklendi."
-
-        elif action == "delete_project":
-            idx = int(request.form.get("proj_index", "-1"))
-            if 0 <= idx < len(data["projects"]):
-                data["projects"].pop(idx)
-                save_site_data(data)
-                message = "Proje silindi."
-
-        elif action == "raw_json":
-            raw = request.form.get("raw_json", "")
-            try:
-                parsed = json.loads(raw)
-                if not isinstance(parsed, dict):
-                    raise ValueError("Kök yapı JSON nesnesi olmalı.")
-                save_site_data(parsed)
+        if not secrets.compare_digest(field("csrf").encode(), session.get("csrf", "-").encode()):
+            abort(400)
+        action = field("action")
+        try:
+            if action in ("wish_ok", "wish_delete"):
+                wishes = load_wishes()
+                if action == "wish_ok":
+                    for wish in wishes:
+                        if wish["id"] == field("id"):
+                            wish["ok"] = True
+                    message = "Dilek ipe asıldı."
+                else:
+                    wishes = [w for w in wishes if w["id"] != field("id")]
+                    message = "Dilek silindi."
+                write_json(WISH_PATH, wishes)
+            elif action == "cv":
+                upload = request.files.get("cv")
+                content = upload.read() if upload else b""
+                if not content.startswith(b"%PDF"):
+                    raise ValueError("CV bir PDF dosyası olmalı.")
+                CV_PATH.write_bytes(content)
+                message = "CV güncellendi."
+            else:
                 data = load_site_data()
-                message = "site_data.json doğrudan güncellendi."
-            except Exception as exc:
-                error = f"JSON hatası: {exc}"
+                message = apply_action(action, data)
+                save_site_data(data)
+        except ValueError as exc:
+            message, error = None, str(exc)
 
+    data = load_site_data()
+    books = [{**p, "iso": to_iso(p.get("date")), "emblem": emblem_of(p)} for p in sorted_posts(data)]
     return render_template(
-        "admin.html",
-        data=data,
-        raw_json=json.dumps(data, ensure_ascii=False, indent=2),
-        message=message,
-        error=error,
+        "admin.html", data=data, books=books, wishes=load_wishes(), emblems=EMBLEMS, scenes=SCENES,
+        today=date.today().isoformat(), cv=CV_PATH.exists(), csrf=session.get("csrf", ""),
+        message=message, error=error,
     )
 
 
